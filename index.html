@@ -3,31 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Matt’s projects</title>
+<title>Matt’s projects · RenaissanceX</title>
 <style>
-body {margin:0 auto;padding:clamp(2rem,10vw,6rem) 1.4rem;max-width:37rem;font:1rem/1.55 system-ui,sans-serif;color:#202928;background:#fcfcfa}
-h1 {font-size:1.7rem;letter-spacing:-.035em;margin:0 0 2rem}
-article {padding:1.2rem 0;border-top:1px solid #d8deda}
-h2 {font-size:1.03rem;margin:0;font-weight:600}
-p {margin:.3rem 0 0;color:#495651}
-a {color:#036854;text-underline-offset:.2em}
-</style>
-</head>
+body{background:#faf8f1;color:#202c36;margin:auto;max-width:700px;padding:0 6vw 3rem;font:16px/1.55 system-ui,sans-serif}
+header,footer,article{display:flex;align-items:center;justify-content:space-between;gap:1.4rem}
+header,footer,small{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.06em}
+header{padding:2rem 0;border-bottom:1px solid #273744}header span{display:flex;align-items:center;gap:.6rem}b{background:#ce492b;color:white;padding:.2rem .45rem;border-radius:5px}
+a{color:inherit;text-underline-offset:4px}a:hover{color:#b33b21}
+h1{font:normal clamp(2.6rem,8vw,4.1rem)/1.1 Georgia,serif;letter-spacing:-.045em;margin:3.4rem 0 .7rem}em{color:#ce492b}
+p{margin:.3rem 0 0;color:#52606a}main>p{max-width:31rem;margin-bottom:2.7rem;font-size:1.08rem}
+article{justify-content:flex-start;padding:1.65rem 0;border-top:1px solid #d4d7d4}h2{margin:0;font-size:1.25rem;letter-spacing:-.025em}
+svg{flex:none;width:74px;border-radius:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+small{display:block;color:#656961;margin:.6rem 0 0;font-weight:400}article a{display:inline-block;margin-top:.7rem;color:#a93820;font-weight:650;font-size:.95rem}
+footer{border-top:1px solid #273744;padding-top:1.2rem;color:#58616a;font-weight:400}
+@media(max-width:520px){article{align-items:flex-start;gap:1rem}svg{width:52px;border-radius:12px}h1{margin-top:2.5rem}}
+</style></head>
 <body>
+<header><span><b>RX</b> RenaissanceX</span><a href="https://github.com/RenaissanceX">GitHub ↗</a></header>
 <main>
-<h1>Matt’s projects</h1>
+<h1>Matt’s projects<em>.</em></h1>
+<p>I make things for my hobbies. Occasionally, making the thing becomes the hobby.</p>
 <article>
-<h2>Space shooter</h2>
-<p>A game on itch.io. I’m working on the bosses and how the difficulty builds between levels.</p>
-</article>
+<svg aria-hidden="true" viewBox="0 0 72 72" style="background:#222d4c;color:#ffe6b2"><path d="M36 14 53 49 36 42 19 49Z M36 14V42"/><path stroke="#ff8863" d="M32 49v5m4-6v12m4-11v5M15 19v6m-3-3h6m36 7v4m-2-2h4"/></svg>
+<div><h2>Vibe Shooter</h2><p>A space shooter you can play in your browser. Dodge the bullet patterns and take on the bosses.</p><a href="https://renaissancex.itch.io/vibeshooter">Play on itch.io ↗</a></div></article>
 <article>
-<h2>Pocket Drums</h2>
-<p>An Android app for drum practice.</p>
-</article>
+<svg aria-hidden="true" viewBox="0 0 72 72" style="background:#f8debd;color:#903a21"><ellipse cx="36" cy="36" rx="21" ry="7"/><path d="M15 36v15a21 7 0 0 0 42 0V36M22 42v13m28-13v13M18 15l21 20m14-21L32 34"/></svg>
+<div><h2>Pocket Drums</h2><p>A practice companion for the drum kit, small enough to live on my phone.</p><small>Android · Personal build</small></div></article>
 <article>
-<h2>Norway trip planner</h2>
-<p>A way to compare routes through the fjords and see what still works if a mountain road is closed.</p>
-</article>
-</main>
-</body>
-</html>
+<svg aria-hidden="true" viewBox="0 0 72 72" style="background:#d3e6dc;color:#195650"><path d="M10 44 29 16l13 19 7-9 13 18ZM22 27l6 3 5-5M16 50h29m-15 6h23"/><circle cx="52" cy="16" r="4"/></svg>
+<div><h2>Norway trip planner</h2><p>What happens to a week in the fjords if a mountain road is still under snow in June?</p><small>Route comparison · Personal tool</small></div></article>
+</main><footer><span>Matt / RenaissanceX</span><a href="https://renaissancex.itch.io/">itch.io ↗</a></footer>
+</body></html>
