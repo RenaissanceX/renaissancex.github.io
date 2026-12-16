@@ -123,20 +123,20 @@ footer button{color:var(--teal)}
 <p>Thanks to the content creators who put up this info. Special shoutout to the GOAT <a href="https://www.youtube.com/@cheesable">Cheesable</a>, who I immediately knew was a Singaporean from the accent and the BTO door. I leaned most heavily on his advice.</p>
 <h3>Here's an example: Swordmaster</h3>
 <p>One of my mistakes in the game was refusing to buy the Swordmaster. He gives you an extra move every round, but whoever buys him first makes him cheaper for everyone else. I didn't see why I should give everyone else a discount.</p>
-<p>I had ChatGPT group the advice across videos by the decision I was facing. For each tip I wanted to know what had to be true for it to work.</p>
-<div class="examplebox"><div class="eyebrow">The catch</div>
-<p>The first player pays eight coins. Everyone else pays six. The trouble is that the person who just got you the discount is now sitting on the space you need. Cheesable’s tip was to put a Spy there in advance so you can follow them in.</p>
-<a href="https://www.youtube.com/watch?v=5HLg8ho1D9E&amp;t=770s" target="_blank" rel="noopener">Watch Cheesable explain it ↗</a>
-<div class="eyebrow">Your turn</div>
-<p>You’ve got six coins and a Spy in place. Is that enough?</p>
-<div class="choice" role="group" aria-label="Has anyone bought the Swordmaster?"><button type="button" onclick="scenario(0)" aria-pressed="true">Someone just bought</button><button type="button" onclick="scenario(1)" aria-pressed="false">Nobody’s bought</button></div>
-<div id="answer" aria-live="polite"><strong>Follow them in for six.</strong> Your Spy gets you past the other player. Keep an Agent and a card that lets you go there.</div>
+<p>What I found useful from <a href="https://www.youtube.com/watch?v=5HLg8ho1D9E&amp;t=846s" target="_blank" rel="noopener">Cheesable's video</a> was the idea of being <b>one move away</b> from having enough money to buy Swordmaster. Just play the game normally till then.</p>
+<p>Which makes sense lah. The whole point of buying him is to get more moves. How many moves did I waste trying to buy him?</p>
+<div class="examplebox"><div class="eyebrow">Buying Swordmaster in round 2</div>
+<p>Say I'm the first to buy him. Does it matter where I got the Spice from?</p>
+<div class="choice" role="group" aria-label="How did I get the Spice?"><button type="button" onclick="scenario(0)" aria-pressed="true">Already had it</button><button type="button" onclick="scenario(1)" aria-pressed="false">Went out of my way</button></div>
+<div id="answer" aria-live="polite"><strong>I'd just buy it.</strong>I've got 4 Solari and 1 Spice. First move, go to Spice Refinery and trade the Spice for another 4 Solari. Second move, pay 8 for Swordmaster. I can use him immediately so I still have one more move this round.<p>Assuming the game ends in round 7, I get 5 extra moves from rounds 3 to 7. I spent 1 move getting the money. <b>I'm up 4 moves.</b></p></div>
+<p>I'm counting the move I spend buying Swordmaster and the extra move I get that round as cancelling each other out. Obviously if going to Imperial Basin also wins me a fight I wanted to win, that's a different story.</p>
 <div class="related"><a href="#sword">See the table note →</a><a href="#lesson">Work through the maths →</a></div></div>
+<p>And for those of you who, like me, are very concerned about giving everyone else a discount, <a href="https://www.youtube.com/watch?v=5HLg8ho1D9E&amp;t=770s" target="_blank" rel="noopener">another tip from Cheesable</a>. If you're one move away from 6 Solari but can't get to 8, put a Spy at Swordmaster in advance. Once someone else pays 8, you can follow them in for 6 that same round. Just make sure you still have an Agent and a card to get there.</p>
 <h3>At some point you might as well just play Dune</h3>
-<p>The plan was a cheatsheet. I even toyed with an interactive guide that would tell me what to do on my turn.</p>
-<p>Which leader am I playing? Where am I sitting? What cards are up for grabs? Who goes first next round? Has anyone got a Spy there? By the time I’d told the guide enough about the game to get a sensible answer, I’d have three people across the table wondering if I was still playing.</p>
-<p>Some of the advice did stick, though. I kept the bits I’d want to <a href="#table">look up mid-game</a> and put the longer <a href="#study">worked examples</a> somewhere I could read them afterwards.</p>
-<p>Have a look. It might help. It won’t help you beat MrBeast.</p>
+<p>So I thought maybe I could even make an interactive guide that would help me think through all the possible lines of play.</p>
+<p>Then I realised even something as simple as which card to buy depends on the character I'm playing, how I'm playing it and what else is on the Imperium Row. And that's just buying a card lol.</p>
+<p>So a cheatsheet wasn't really feasible for a game as complex as Dune, but hey, I still kept the <a href="#table">collection of useful advice</a> and some <a href="#study">worked examples</a> you can refer to.</p>
+<p>Check it out, it has some cool insights. You'll still get rekt by MrBeast though.</p>
 <p>Honestly, just go <a href="https://www.youtube.com/watch?v=JA_0fufXHOA" target="_blank" rel="noopener">watch Cheesable</a>.</p>
 <p class="credit">Built with ChatGPT. Each chapter links to its sources. The hands and scores are worked examples. This is an unofficial fan project.</p>
 </section></div><div class="tools" id="tools">
@@ -189,7 +189,7 @@ $('#showvideos').onclick=function(){
 };
 function scenario(value){
  all('.choice button').forEach((el,i)=>pressed(el,i===value));
- $('#answer').innerHTML=value?'<strong>You’re still two short.</strong> The Spy gets you in. Only another buyer gets you the discount. If nobody else can pay eight, use this turn to raise the other two.':'<strong>Follow them in for six.</strong> Your Spy gets you past the other player. Keep an Agent and a card that lets you go there.'
+ $('#answer').innerHTML=value?`<strong>Why am I rushing this again?</strong>I have 4 Solari, but I spent my last move in round 1 going to Imperial Basin just to get that 1 Spice. In round 2 I trade it for 4 more Solari at Spice Refinery, pay 8 for Swordmaster and use him straight away.<p>That's 5 extra moves less 2 spent getting the money. <b>I'm up 3 moves.</b></p><p>Say I skipped Imperial Basin, got the Spice off a card I revealed in round 2 and bought Swordmaster in round 3 instead. That's 4 extra moves less 1 trip to the Refinery. Also 3. So what exactly did I rush for?</p>`:`<strong>I'd just buy it.</strong>I've got 4 Solari and 1 Spice. First move, go to Spice Refinery and trade the Spice for another 4 Solari. Second move, pay 8 for Swordmaster. I can use him immediately so I still have one more move this round.<p>Assuming the game ends in round 7, I get 5 extra moves from rounds 3 to 7. I spent 1 move getting the money. <b>I'm up 4 moves.</b></p>`
 }
 let savedStoryY=0,returnY=0;
 function route(){
