@@ -101,6 +101,14 @@ footer button{color:var(--teal)}
 #buildstory .credit{font-size:14px;color:#526264;border-top:1px solid var(--rule);padding-top:17px;margin-top:26px}
 @media(max-width:520px){#buildstory{font-size:16px}#buildstory .byline{font-size:13px}#buildstory h3{font-size:24px}.choice button{padding-inline:5px}.projectbar{font-size:13px}}
 @media print{.projectbar,#buildstory{display:none!important}main[hidden]{display:block!important}}
+#showvideos{background:var(--deep);color:#fff;padding:11px 13px}
+#showvideos:after{content:" +"}#showvideos[aria-expanded=true]:after{content:" −"}
+#videos{padding:0 0 12px;margin-top:-9px}
+#videos h4{font:normal 22px Georgia;color:var(--rust);margin:18px 0 4px}
+#videos a{display:flex;align-items:baseline;justify-content:space-between;gap:13px;font-size:15px;padding:10px 0;line-height:1.4;text-decoration:none;border-bottom:1px solid var(--rule)}
+#videos a:hover span{text-decoration:underline}
+#videos small{font-variant-numeric:tabular-nums;color:#536663;white-space:nowrap}
+@media(max-width:380px){#showvideos{font-size:12px;padding:11px 6px}}
 </style></head>
 <body><div class="wrap">
 <div class="projectbar"><a href="./#dune">← Matt’s projects</a><a id="storylink" href="#story">How I built this</a></div><header><svg preserveAspectRatio="xMaxYMax meet" viewBox="0 0 240 100" aria-hidden="true"><circle cx="164" cy="49" r="32" fill="#f1bd79"/><path fill="#b85b2d" d="M0 100Q85 57 121 66T240 31V100"/><path fill="#e99b5d" d="M56 100Q119 72 147 74T240 50V100"/><path fill="#783b28" d="M114 100Q185 86 240 60V100"/></svg><div class="eyebrow">Dune · Imperium</div><h1>Uprising</h1><div>4 players &nbsp; / &nbsp; CHOAM &nbsp; / &nbsp; Bloodlines</div></header>
@@ -110,25 +118,29 @@ footer button{color:var(--teal)}
 <p>I got absolutely demolished at <i>Dune Imperium – Uprising</i>. I could never afford anything. On the rare occasion I could, someone else had usually got there first.</p>
 <p>There’s a lot of good strategy on YouTube. Unfortunately, “hang on, I think he explains this about halfway through a two-hour video” is a fairly unpopular thing to say on your turn.</p>
 <p>I had ChatGPT pull the captions from 16 videos. I wanted to be able to skim everything the good players had said about a particular move, then find the bit that mattered in ten seconds.</p>
-<div class="byline">16 videos <span>9h 51m</span> 52 searchable notes</div>
-<h3>One tip, from caption to cheat sheet</h3>
+<div class="byline"><button type="button" aria-expanded="false" aria-controls="videos" id="showvideos">Show all 16 videos</button><span>9h 51m</span><span>52 notes</span></div>
+<div id="videos" hidden><h4>Cheesable</h4><a href="https://www.youtube.com/watch?v=cSiEd_zSEgc" target="_blank" rel="noopener"><span>Dune Imperium Strategy - Identifying your Win Conditions [Bloodlines] ↗</span><small>26:00</small></a><a href="https://www.youtube.com/watch?v=l_k87zK8GWU" target="_blank" rel="noopener"><span>Card Buying Guide - Dune Imperium: Uprising Masterclass by Cheesable ↗</span><small>16:13</small></a><a href="https://www.youtube.com/watch?v=OkpxxjpVIH0" target="_blank" rel="noopener"><span>Dune Imperium Strategy - How to Evaluate Cards? ↗</span><small>43:37</small></a><a href="https://www.youtube.com/watch?v=C5mdiBcaTQ0" target="_blank" rel="noopener"><span>Leader Win Rates for Dune Imperium: Uprising ↗</span><small>18:50</small></a><a href="https://www.youtube.com/watch?v=tOQtAKaZcPM" target="_blank" rel="noopener"><span>Dune Imperium Leader Strategy Guide: Sheep Gurney ↗</span><small>11:35</small></a><a href="https://www.youtube.com/watch?v=8S4XybjdBZs" target="_blank" rel="noopener"><span>7 Winning Tips for Dune Imperium: Uprising - Our Path to MrBeast&#x27;s Final Table! ↗</span><small>16:01</small></a><a href="https://www.youtube.com/watch?v=SYn8VqulyL0" target="_blank" rel="noopener"><span>Mastering Dune Imperium: Insights from Mr Beast&#x27;s $20K Tournament Finalists ↗</span><small>21:54</small></a><a href="https://www.youtube.com/watch?v=JA_0fufXHOA" target="_blank" rel="noopener"><span>Guide to Basic Openings - Dune Imperium Uprising Strategy ↗</span><small>36:58</small></a><a href="https://www.youtube.com/watch?v=5HLg8ho1D9E" target="_blank" rel="noopener"><span>Swordmaster Strategy Guide - Dune Imperium: Uprising Masterclass by Cheesable ↗</span><small>18:42</small></a><a href="https://www.youtube.com/watch?v=mxw2H8xqQUc" target="_blank" rel="noopener"><span>Dune Imperium Digital Uprising Combat Strategy Guide by Cheesable ↗</span><small>2:01:03</small></a><a href="https://www.youtube.com/watch?v=00s0aV4nAJ8" target="_blank" rel="noopener"><span>Dune Imperium Strategy - In the Mind of a Late Game Oriented Player ↗</span><small>45:03</small></a><a href="https://www.youtube.com/watch?v=tUtXGZZ9rCI" target="_blank" rel="noopener"><span>Dune Imperium Strategy - Tech Review [Bloodlines] ↗</span><small>30:11</small></a><h4>Orski</h4><a href="https://www.youtube.com/watch?v=vXcjmuJ2hjg" target="_blank" rel="noopener"><span>Reviewing EVERY Dune Imperium: Uprising Card! ↗</span><small>1:03:41</small></a><a href="https://www.youtube.com/watch?v=EiEJjFp0Zqg" target="_blank" rel="noopener"><span>Dune Imperium: Uprising Leader Tier List! ↗</span><small>19:11</small></a><a href="https://www.youtube.com/watch?v=J0bXufXX8eM" target="_blank" rel="noopener"><span>Reviewing EVERYTHING in Dune Imperium: Bloodlines! ↗</span><small>1:28:37</small></a><h4>@meeple</h4><a href="https://www.youtube.com/watch?v=76BJ7Uvt1I0" target="_blank" rel="noopener"><span>5 Things I Learned From The Experts - Dune Imperium Uprising ↗</span><small>13:05</small></a></div>
+<p>Big thanks to <a href="https://www.youtube.com/@orski78">Orski</a> for going through every single card and <a href="https://www.youtube.com/@meeple">@meeple</a> for sharing what he learnt from the pros.</p>
+<p>Special shoutout to the GOAT, <a href="https://www.youtube.com/@cheesable">Cheesable</a>. I clocked a fellow Singaporean almost immediately. The accent was a giveaway. The BTO door sealed it.</p>
+<p>I leaned most heavily on his advice. He’s particularly good at explaining what a move costs you a turn or two later, which, as it turns out, was roughly a turn or two further ahead than I’d been thinking.</p>
+<h3>Take the Swordmaster, for instance</h3>
 <p>My first mistake was refusing to buy the Swordmaster. He gives you an extra move every round, but whoever buys him first makes him cheaper for everyone else. I’d successfully denied my opponents a discount and myself an extra move.</p>
-<div class="examplebox"><div class="eyebrow">01 &nbsp; What the captions heard</div>
-<blockquote>“you can pay six salary and and a Spire”</blockquote>
-<a href="https://www.youtube.com/watch?v=5HLg8ho1D9E&amp;t=786s" target="_blank" rel="noopener">Cheesable’s Swordmaster guide · 13:06 ↗</a>
-<div class="eyebrow">02 &nbsp; What was easy to miss</div>
-<p>The player actually means six Solari (the game’s currency) and a Spy. A few seconds earlier, Cheesable explains where to put it. That detail matters because the player who gets you the discount is now sitting on the very space you need.</p>
-<div class="eyebrow">03 &nbsp; What I’d want on my turn</div>
-<p>You have six coins and a Spy covering the space. Change one thing.</p>
+<p>I had ChatGPT group the advice across videos by the decision I was facing, keeping <i>Bloodlines</i> tips separate from the base game. For each tip I wanted to know what had to be true for it to work.</p>
+<div class="examplebox"><div class="eyebrow">The catch</div>
+<p>The first player pays eight coins. Everyone else pays six. The trouble is that the person who just got you the discount is now sitting on the space you need. Cheesable’s tip was to put a Spy there in advance so you can follow them in.</p>
+<a href="https://www.youtube.com/watch?v=5HLg8ho1D9E&amp;t=770s" target="_blank" rel="noopener">Watch Cheesable explain it ↗</a>
+<div class="eyebrow">Your turn</div>
+<p>You’ve got six coins and a Spy in place. Is that enough?</p>
 <div class="choice" role="group" aria-label="Has anyone bought the Swordmaster?"><button type="button" onclick="scenario(0)" aria-pressed="true">Someone just bought</button><button type="button" onclick="scenario(1)" aria-pressed="false">Nobody’s bought</button></div>
 <div id="answer" aria-live="polite"><strong>Follow them in for six.</strong> Your Spy gets you past the other player. Keep an Agent and a card that lets you go there.</div>
 <div class="related"><a href="#sword">See the table note →</a><a href="#lesson">Work through the maths →</a></div></div>
-<h3>Why I gave up on a list of best moves</h3>
-<p>I tried ranking the cards. Then I realised the answer kept changing depending on who I was playing, what I’d drawn and what everyone else was up to. So I had ChatGPT group advice across videos by the decision I was trying to make. That put apparently contradictory advice side by side. The same player who tells you to be careful about spending troops will happily tell you to send the lot if that particular win completes your route to ten points.</p>
-<p>I kept the conditions attached to the advice. I separated the base game from the <i>Bloodlines</i> expansion, gave Cheesable’s judgement more weight when players disagreed, and checked the mechanics against the rulebooks. When a speaker pointed at nine cards on screen, I had to go back to the slide and write down their names. The transcript was admirably brief on the subject.</p>
-<p>The cheat sheet probably won’t make me better than MrBeast. By the time I’d listed all the exceptions to a “best move”, I’d pretty much written a book. So I split the thing in two.</p>
-<p><a href="#table">At the table</a> gives me the short answer and the catch. <a href="#study">Study</a> gives me seven chapters of examples for the train ride home, when I’m finally ready to hear what I should have done.</p>
-<p class="credit">Built with ChatGPT. Strategy chiefly from Cheesable, with card and leader commentary from Orski. Each chapter links to its sources. The hands and scores are worked examples. This is an unofficial fan project.</p>
+<h3>At some point you might as well just play Dune</h3>
+<p>The plan was a cheat sheet. I even toyed with an interactive guide that would tell me what to do on my turn.</p>
+<p>Which leader am I playing? Where am I sitting? What cards are up for grabs? Who goes first next round? Has anyone got a Spy there? By the time I’d told the guide enough about the game to get a sensible answer, I’d have three people across the table wondering if I was still playing.</p>
+<p>Some of the advice did stick, though. I kept the bits I’d want to <a href="#table">look up mid-game</a> and put the longer <a href="#study">worked examples</a> somewhere I could read them afterwards.</p>
+<p>Have a look. It might help. It won’t help you beat MrBeast.</p>
+<p>Honestly, just go <a href="https://www.youtube.com/watch?v=JA_0fufXHOA" target="_blank" rel="noopener">watch Cheesable</a>.</p>
+<p class="credit">Built with ChatGPT. Each chapter links to its sources. The hands and scores are worked examples. This is an unofficial fan project.</p>
 </section></div><div class="tools" id="tools">
 <div class="tabs" aria-label="Reading mode"><button onclick="go(0)">At the table</button><button onclick="go(1)">Study</button></div>
 <div id="play"><div class="find"><input id="query" type="search" placeholder="Search all table notes" aria-label="Search all table notes" autocomplete="off"><button hidden id="clear">Clear</button></div><nav aria-label="Table topics"><button class="" type="button" onclick="go(0,0)">Opening</button><button class="" type="button" onclick="go(0,1)">Leaders</button><button class="" type="button" onclick="go(0,2)">Cards</button><button class="" type="button" onclick="go(0,3)">Spaces</button><button class="" type="button" onclick="go(0,4)">Fights & finish</button><button class="" type="button" onclick="go(0,5)">Bloodlines</button></nav></div>
@@ -173,6 +185,10 @@ window.onbeforeprint=()=>{pre=all('details.item:not([open])');pre.forEach(el=>el
 window.onafterprint=()=>pre.forEach(el=>el.open=false);
 
 const story=$('#buildstory'),storylink=$('#storylink');
+$('#showvideos').onclick=function(){
+ const v=$('#videos');v.hidden=!v.hidden;this.setAttribute('aria-expanded',String(!v.hidden));
+ this.textContent=v.hidden?'Show all 16 videos':'Hide videos';
+};
 function scenario(value){
  all('.choice button').forEach((el,i)=>pressed(el,i===value));
  $('#answer').innerHTML=value?'<strong>You’re still two short.</strong> The Spy gets you in. Only another buyer gets you the discount. If nobody else can pay eight, use this turn to raise the other two.':'<strong>Follow them in for six.</strong> Your Spy gets you past the other player. Keep an Agent and a card that lets you go there.'
