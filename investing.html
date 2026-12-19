@@ -104,6 +104,19 @@ footer p{max-width:79ch}footer a{flex:none}
 header>a{font:600 14px/1.5 var(--sans);letter-spacing:0;text-transform:none}
 @media(max-width:690px){header span{display:none}}
 @media print{header>a{display:none}}
+
+.taxcalc h3{margin:0 0 10px}
+.taxcalc .inputs{margin:15px 0}
+.taxcalc table{margin:18px 0;width:100%;border-collapse:collapse;font-size:16px;line-height:1.4;font-variant-numeric:tabular-nums}
+.taxcalc th,.taxcalc td{text-align:right;border-bottom:1px solid #bdcec1;padding:11px 0 11px 10px;white-space:nowrap}
+.taxcalc th:first-child{text-align:left;white-space:normal;padding-left:0}
+.taxcalc tbody th{font-weight:400}
+.taxcalc tbody td:last-child{color:var(--teal);font-weight:700}
+#taxresult{font-weight:600;margin-bottom:12px}
+#taxreset{padding:8px 0;background:none;color:var(--teal);text-decoration:underline;text-underline-offset:3px;margin-top:7px}
+@media(max-width:560px){.taxcalc table{font-size:14px}.taxcalc th,.taxcalc td{padding-left:5px}.taxcalc .inputs label{align-items:center}.taxcalc input{min-width:0}}
+@media(max-width:420px){.taxcalc table,.taxcalc thead,.taxcalc tbody{display:block}.taxcalc tr{display:grid;grid-template-columns:1fr 1fr;padding:9px 0;border-bottom:1px solid var(--line)}.taxcalc thead tr{display:none}.taxcalc td,.taxcalc th{text-align:left;border:0;padding:2px 0}.taxcalc th:first-child{grid-column:1/-1;font-weight:600}.taxcalc td:last-child{text-align:right}.taxcalc td:before{content:"Tax ";font-weight:400}.taxcalc td:last-child:before{content:"Saved "}}
+@media print{#taxreset{display:none}.taxcalc table{font-size:10pt}.taxcalc{break-inside:avoid}}
 </style>
 </head>
 <body id="top">
@@ -248,15 +261,46 @@ header>a{font:600 14px/1.5 var(--sans);letter-spacing:0;text-transform:none}
 <section id="topups">
 <div class="chapter">06 &nbsp; Year-end tax relief</div>
 <h2>Should I put extra cash into CPF or SRS?</h2>
-<p>Suppose you have S$5,000 left over in December. If the full amount qualifies for relief and would otherwise be taxed at <a href="https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-residency-and-tax-rates/individual-income-tax-rates">11.5%</a>, either choice saves <strong>S$575 in tax</strong>. The bigger question is when you’ll need the S$5,000.</p>
+<p>Suppose you have S$5,000 left over in December. A tax relief reduces the income you pay tax on. If the full S$5,000 qualifies and falls in the <a href="https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-residency-and-tax-rates/individual-income-tax-rates">11.5% tax bracket</a>, you save <strong>S$575 in tax</strong>. The bigger question is when you’ll need the S$5,000.</p>
 <p><strong>CPF buys you more retirement income.</strong> A <a href="https://www.cpf.gov.sg/member/growing-your-savings/saving-more-with-cpf/top-up-to-enjoy-higher-retirement-payouts">retirement top-up</a> is permanent. It goes towards monthly payouts, which are <a href="https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/what-is-taxable-what-is-not/employment-income/retirement-benefits/">tax-free in Singapore</a>. You can’t take that top-up back at 55 to pay for a renovation. If your projected CPF payouts already cover your regular bills, you may value cash you can use before those payouts begin.</p>
 <p><strong>The Supplementary Retirement Scheme (SRS) gives you more choice.</strong> You can invest the money and generally spread <a href="https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/special-tax-schemes/tax-on-srs-withdrawals">retirement withdrawals</a> over ten years. Half of each qualifying withdrawal counts as taxable income. This works best if you expect to pay less tax then. Withdraw early and you generally pay tax on the full amount plus a 5% penalty.</p>
 <h3>Can you max out CPF?</h3>
-<p>You can run out of room for a top-up. Your CPF savings can still grow from interest and <a href="https://www.cpf.gov.sg/service/article/which-accounts-will-my-cpf-contributions-be-allocated-to-after-i-turn-age-55-and-my-special-account-is-closed">salary contributions</a>.</p>
-<p><strong>Before 55</strong>, you can top up your Special Account to the current <a href="https://www.cpf.gov.sg/member/infohub/educational-resources/what-is-the-cpf-retirement-sum">Full Retirement Sum</a>, S$220,400 in 2026. If you have S$218,400 there and no outstanding Special Account investments, you have <strong>S$2,000 of room</strong>. You could put the other S$3,000 into SRS if eligible, or keep it in the bank.</p>
-<p><strong>From 55</strong>, you can top up your Retirement Account to the <a href="https://www.cpf.gov.sg/service/article/what-is-the-enhanced-retirement-sum-ers">Enhanced Retirement Sum</a>, S$440,800 in 2026. Only the portion up to the current Full Retirement Sum can qualify for tax relief. Check your <a href="https://www.cpf.gov.sg/service/article/what-is-the-maximum-amount-of-top-ups-i-can-receive">personal limit</a> before paying.</p>
-<p><strong>How much qualifies for relief?</strong> You can claim up to S$8,000 a year in total for eligible <a href="https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-reliefs-rebates-and-deductions/tax-reliefs/central-provident-fund-%28cpf%29-cash-top-up-relief">cash top-ups</a> to your own retirement savings and MediSave. Amounts attracting government matching grants are excluded. The separate <a href="https://www.cpf.gov.sg/member/growing-your-savings/saving-more-with-cpf/top-up-ordinary-special-and-medisave-savings">S$37,740 annual limit</a> applies to contributions across all three CPF accounts, including compulsory contributions. Retirement top-ups follow the limits above.</p>
+<p><strong>Reaching the Full Retirement Sum doesn’t trigger a tax bill.</strong> You can lose the chance to claim relief on another retirement top-up. Your savings still earn interest and <a href="https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-reliefs-rebates-and-deductions/tax-reliefs/central-provident-fund%28cpf%29-relief-for-employees">relief on compulsory employee CPF contributions</a> follows separate rules.</p>
+<p><strong>Before 55</strong>, you can top up your Special Account to the current <a href="https://www.cpf.gov.sg/member/infohub/educational-resources/what-is-the-cpf-retirement-sum">Full Retirement Sum</a>, S$220,400 in 2026. If you have S$218,400 there and no outstanding Special Account investments, you have <strong>S$2,000 of room</strong>.</p>
+<p><strong>From 55</strong>, you can top up your Retirement Account to the <a href="https://www.cpf.gov.sg/service/article/what-is-the-enhanced-retirement-sum-ers">Enhanced Retirement Sum</a>, S$440,800 in 2026. Only the portion up to the current Full Retirement Sum can qualify for tax relief. If you’ve already met that threshold for tax purposes, an extra S$5,000 can raise your payouts and save <strong>S$0 in tax</strong>. Check your <a href="https://www.cpf.gov.sg/service/article/what-is-the-maximum-amount-of-top-ups-i-can-receive">top-up limit</a> and <a href="https://www.cpf.gov.sg/service/article/how-much-tax-relief-can-i-enjoy-when-i-make-cash-top-ups">estimated relief</a> separately.</p>
+<p><strong>How much qualifies for relief?</strong> You can claim up to S$8,000 a year in total for eligible <a href="https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-reliefs-rebates-and-deductions/tax-reliefs/central-provident-fund-%28cpf%29-cash-top-up-relief">cash top-ups</a> to your own retirement savings and MediSave. Amounts attracting government matching grants are excluded. For example, S$6,000 of eligible MediSave top-ups leaves at most S$2,000 of relief for your own retirement top-up. The <a href="https://www.cpf.gov.sg/member/growing-your-savings/saving-more-with-cpf/top-up-ordinary-special-and-medisave-savings">S$37,740 annual limit</a> for contributions across all three CPF accounts is a separate rule.</p>
 <p><a href="https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/special-tax-schemes/srs-contributions">SRS contributions</a> have their own annual limit of S$15,300 for citizens and permanent residents, or S$35,700 for foreigners. Both reliefs count towards the S$80,000 annual cap on personal tax reliefs. If you’ve already used it, neither payment saves you more tax.</p>
+<h3>What happens to the S$5,000?</h3>
+<p>Take a Singapore tax resident with <strong>S$100,000 of chargeable income</strong> for 2026. That’s income after other deductions and reliefs, before these new payments. Assume only S$2,000 qualifies for CPF retirement top-up relief and there’s enough room under the SRS and overall limits.</p>
+<div class="calc taxcalc">
+<h3>Try your own numbers</h3>
+<p>Enter whole Singapore dollars. Use your <a href="https://www.cpf.gov.sg/service/article/how-much-tax-relief-can-i-enjoy-when-i-make-cash-top-ups">estimated CPF relief</a> after any earlier top-ups. Set it to zero to see what SRS alone could save.</p>
+<div class="inputs">
+<label>Chargeable income<input id="ti" type="number" inputmode="numeric" min="0" max="999999999" value="100000"></label>
+<label>Cash to consider<input id="tc" type="number" inputmode="numeric" min="0" max="999999999" value="5000"></label>
+<label>CPF relief left for retirement<input id="tp" type="number" inputmode="numeric" min="0" max="8000" value="2000"></label>
+</div>
+<div class="inputs savings-inputs">
+<label>SRS contribution limit left<input id="ts" type="number" inputmode="numeric" min="0" max="35700" value="15300"></label>
+<label>Other personal reliefs already used<input id="tu" type="number" inputmode="numeric" min="0" max="999999999" value="25000"></label>
+</div>
+<p class="caption">Include any earlier CPF and SRS reliefs in the last box. They count towards the S$80,000 cap and are already reflected in chargeable income.</p>
+<div aria-live="polite">
+<div id="taxrows">
+<table><thead><tr><th scope="col">Where the cash goes</th><th scope="col">Tax</th><th scope="col">Saved</th></tr></thead>
+<tbody>
+<tr><th scope="row">Keep it in the bank</th><td id="tb0">S$5,650</td><td>S$0</td></tr>
+<tr><th scope="row" id="tn1">S$2,000 CPF</th><td id="tb1">S$5,420</td><td id="td1">S$230</td></tr>
+<tr><th scope="row" id="tn2">S$2,000 CPF + S$3,000 SRS</th><td id="tb2">S$5,075</td><td id="td2">S$575</td></tr>
+</tbody></table></div>
+<p id="taxresult">Committing another S$3,000 to SRS saves an extra S$345 in tax this year.</p>
+</div>
+<p class="caption">Estimates for Singapore tax residents, before rebates, using <a href="https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-residency-and-tax-rates/individual-income-tax-rates">IRAS rates</a> for 2026 income. The last row uses eligible CPF relief first, then SRS, stopping when further contributions wouldn’t lower tax. Any unused cash stays in the bank. Future SRS withdrawal tax is excluded.</p>
+<button type="button" id="taxreset">Restore example</button>
+</div>
+<p><strong>No CPF relief left?</strong> At S$100,000 of chargeable income, S$5,000 in SRS alone could still save S$575. If other personal reliefs already total S$79,000, only S$1,000 more can count, saving S$115. At S$80,000 of reliefs, the saving is zero either way.</p>
+<p><strong>Close to a tax threshold?</strong> At S$82,000 of chargeable income, S$5,000 of relief saves S$440. The first S$2,000 saves 11.5% (S$230) and the next S$3,000 saves 7% (S$210).</p>
+<p><strong>Does the room come back in January?</strong> The <a href="https://www.cpf.gov.sg/member/infohub/educational-resources/what-is-the-cpf-retirement-sum">Full Retirement Sum</a> rises by S$7,800 to S$228,200 in 2027. Suppose you’re under 55 and interest and contributions bring your Special Account to S$229,000. You still have no room for a retirement top-up. If you’d otherwise have deducted S$8,000 at 11.5%, the forgone tax saving is S$920. You keep the S$8,000 you would have paid in.</p>
 <p class="note"><strong>Already have money in CPF or SRS?</strong> Buying a fund with that balance gives you no extra tax relief. For SRS, the qualifying contribution is what matters at year-end. You can choose the fund later.</p>
 </section>
 <section id="index">
@@ -337,6 +381,52 @@ window.addEventListener('hashchange',jump);jump();
 let opened=[];
 window.addEventListener('beforeprint',()=>{opened=guides.map(d=>d.open);guides.forEach(d=>d.open=true)});
 window.addEventListener('afterprint',()=>guides.forEach((d,i)=>d.open=opened[i]));
+
+// Resident rates on chargeable income. Amounts in whole dollars, tax in cents.
+function residentTax(income){
+ let cents=0;
+ for(const [floor,rate] of [[1000000,240],[500000,230],[320000,220],[280000,200],[240000,195],[200000,190],[160000,180],[120000,150],[80000,115],[40000,70],[30000,35],[20000,20]]){
+  if(income>floor){cents+=(income-floor)*rate;income=floor}
+ }
+ return Math.round(cents/10);
+}
+function taxPlan(income,budget,cpf,srs,used){
+ const cap=Math.max(0,80000-used),useful=Math.min(budget,cap,Math.max(0,income-20000));
+ const p=Math.min(cpf,useful),s=Math.min(srs,useful-p);
+ const before=residentTax(income),afterP=residentTax(income-p),afterBoth=residentTax(income-p-s);
+ return {p,s,cap,before,afterP,afterBoth,kept:budget-p-s};
+}
+const taxFields=['ti','tc','tp','ts','tu'].map(byId);
+const taxMoney=cents=>'S$'+(cents/100).toLocaleString('en-SG',{minimumFractionDigits:cents%100?2:0,maximumFractionDigits:2});
+function updateTax(){
+ const bad=taxFields.find(el=>el.value===''||!el.validity.valid||!Number.isSafeInteger(el.valueAsNumber));
+ const reply=byId('taxresult');
+ byId('taxrows').hidden=!!bad;
+ if(bad){reply.textContent='Enter a whole amount from S$0 to '+cash(Number(bad.max))+' for '+bad.parentElement.textContent.trim().toLowerCase()+'.';return}
+ const [income,budget,cpf,srs,used]=taxFields.map(el=>el.valueAsNumber);
+ const {p,s,cap,before,afterP,afterBoth,kept}=taxPlan(income,budget,cpf,srs,used);
+ byId('tn1').textContent=cash(p)+' CPF';
+ byId('tn2').textContent=(p?cash(p)+' CPF + ':'')+cash(s)+' SRS';
+ byId('tb0').textContent=taxMoney(before);
+ byId('tb1').textContent=taxMoney(afterP);
+ byId('td1').textContent=taxMoney(before-afterP);
+ byId('tb2').textContent=taxMoney(afterBoth);
+ byId('td2').textContent=taxMoney(before-afterBoth);
+ let msg=[];
+ if(!budget)msg.push('With no new contribution, your tax stays the same.');
+ else if(!cap)msg.push('The S$80,000 personal relief cap is already used up. Neither payment cuts your tax.');
+ else if(!before)msg.push('Your chargeable income is in the zero-tax band. There’s no tax left to reduce.');
+ else {
+  if(!p)msg.push('No further CPF retirement top-up qualifies for relief.');
+  if(s)msg.push('Putting '+cash(s)+' into SRS '+(p?'saves another ':'saves ')+taxMoney(afterP-afterBoth)+' in tax this year.');
+  else if(p)msg.push('A '+cash(p)+' CPF top-up saves '+taxMoney(before-afterP)+' in tax this year.');
+  if(kept)msg.push((p+s===cap?'You’ve reached the personal relief cap. ':afterBoth===0?'Your tax is now zero. ':'You’ve used the available CPF and SRS limits. ')+cash(kept)+' stays in the bank.');
+ }
+ reply.textContent=msg.join(' ');
+}
+taxFields.forEach(el=>el.addEventListener('input',updateTax));
+byId('taxreset').onclick=()=>{taxFields.forEach(el=>el.value=el.defaultValue);updateTax()};
+updateTax();
 </script>
 </body>
 </html>
