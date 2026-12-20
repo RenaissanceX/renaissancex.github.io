@@ -734,6 +734,9 @@ function updateTax(){
  if(used<already){reply.textContent='Include your own top-up relief in all personal reliefs used.';return}
  const paid=Math.min(top,room),relief=Math.max(0,Math.min(paid,8000-already,80000-used,income));
  const before=residentTax(income),after=residentTax(income-relief);
+ if(!room){reply.textContent='Your SA has reached the top-up limit. You can’t add cash to it now, so there’s no new SA relief to claim. Your tax stays at '+taxMoney(before)+'.';return}
+ if(!top){reply.textContent='With no new top-up, your tax stays at '+taxMoney(before)+'.';return}
+ if(!relief||before===0){const reason=used>=80000?'You’ve reached the S$80,000 cap on personal reliefs.':already>=8000?'You’ve used this year’s S$8,000 allowance for top-ups to your own accounts.':'Your income is already in the zero-tax band.';reply.textContent=reason+' You can add '+cash(paid)+' to your SA and earn interest. Your tax stays at '+taxMoney(before)+'.';return}
  reply.textContent=(top>room?'The proposed amount exceeds your SA limit. You can top up at most '+cash(room)+'. ':'')+'Of '+cash(paid)+', '+cash(relief)+' qualifies for relief against this income. Your tax '+(before===after?'stays at '+taxMoney(before):'falls from '+taxMoney(before)+' to '+taxMoney(after))+'. You save '+taxMoney(before-after)+'.'+(paid>relief?' The remaining '+cash(paid-relief)+' earns interest but saves no extra tax.':'');
 }
 taxFields.forEach(el=>el.addEventListener('input',updateTax));
@@ -883,7 +886,7 @@ function fireUpdate(){
  if(!pension||start>=last)note='The lines coincide because there are no CPF LIFE payouts during this plan.';
  else if(base.end&&base.end<=start)note+=' Both lines end before the first payout.';
  byId('fire-note').textContent=note;
- byId('fire-svg').setAttribute('aria-label',out.textContent+' '+note);
+ byId('fire-svg').setAttribute('aria-label','Savings needed at age '+age+' are '+cash(need)+'. '+note);
 }
 function schedule(pick){
  fireChoices.forEach(b=>b.setAttribute('aria-pressed',String(pick===+b.dataset.fire)));
