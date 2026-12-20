@@ -181,21 +181,59 @@ nav a{padding:4px 0}
 .scrub{font-size:15px}
 }
 @media print{.scrub,#reset-growth,.reference .links,.hero .dek a{display:none}.hero h1{font-size:36pt}.chartwrap{max-width:420px}.reference{break-after:avoid}}
-.scrub input{min-width:0}#decline-size{font:600 16px/1.5 var(--sans);margin:0}#money-market{scroll-margin-top:1.5em}.extra .ledger{margin:1em 0} .ledger th,.ledger td{font-variant-numeric:tabular-nums} @media(max-width:490px){.extra .ledger{font-size:13px}.extra .ledger td,.extra .ledger th{padding:8px 2px}#allocation .scrub{flex-wrap:wrap}#allocation .scrub input{width:100%;order:3}} </style>
+.scrub input{min-width:0}#decline-size{font:600 16px/1.5 var(--sans);margin:0}#money-market{scroll-margin-top:1.5em}.extra .ledger{margin:1em 0} .ledger th,.ledger td{font-variant-numeric:tabular-nums} @media(max-width:490px){.extra .ledger{font-size:13px}.extra .ledger td,.extra .ledger th{padding:8px 2px}#allocation .scrub{flex-wrap:wrap}#allocation .scrub input{width:100%;order:3}} 
+#market-chart{scroll-margin-top:20px}
+#market-chart .caption{font-size:15px;line-height:1.52;margin:8px 0 13px}
+.hist-presets,.hist-key,.hist-options{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.hist-presets{gap:8px;margin:18px 0}
+.hist-presets button{background:transparent;border:1px solid #849b8f;border-radius:20px;padding:8px 15px;color:var(--teal)}
+.hist-presets button[aria-pressed=true],.hist-presets button:hover{background:var(--teal);color:white;border-color:var(--teal)}
+.hist-dates{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.hist-dates label{display:grid;grid-template-columns:auto auto;align-items:center;gap:3px;justify-content:space-between;font:500 15px/1.5 var(--sans);color:var(--muted)}
+.hist-dates output{font:650 16px/1.5 var(--sans);color:var(--ink);margin:0}
+.hist-dates input{display:block;grid-column:1/-1;min-width:0;height:32px;padding:0;accent-color:var(--teal);cursor:pointer;margin:0}
+.hist-options label{display:flex;align-items:center;gap:8px;font-size:15px;cursor:pointer}
+.hist-options input{width:17px;height:17px;padding:0;margin:0;accent-color:var(--teal)}
+.hist-note{margin:17px 0 8px;padding-top:13px;border-top:1px solid var(--line);font:600 16px/1.45 var(--sans)}
+.hist-key{font-size:14px;gap:6px 18px}
+.hist-key span{display:inline-flex;align-items:center;gap:6px}
+.hist-key span:before{content:"";width:19px;border-top:3px solid var(--rust)}
+.hist-key span:nth-child(2):before{border-color:var(--teal)}
+.hist-key span:nth-child(3):before{border-top:2px dashed #687a72}
+#hist-table th:first-child{width:42%}
+#hist-table .focus-row td,#hist-table .focus-row th{color:var(--teal);font-weight:700}
+#market-chart .ledger tr:not(.focus-row) td{font-weight:500;color:var(--ink)}
+#market-chart .ledger td{white-space:nowrap;overflow-wrap:normal}
+#market-chart .chartwrap{margin:12px auto 4px}
+#market-chart details{margin:12px 0}
+#market-chart summary{font-size:15px;line-height:1.4}
+#market-chart figcaption{font-size:14px}
+#market-chart .extra{padding-bottom:4px}
+#market-chart #hist-read{margin:14px 0}
+#market-chart .ledger td,#market-chart .ledger th{line-height:1.32;padding-block:8px}
+#market-chart .hist-years td small{display:block;font-size:13px;color:var(--muted)}
+@media(max-width:520px){
+.hist-presets button{font-size:13px;padding:8px 11px}.hist-dates{gap:16px}.hist-key{gap:4px 10px;font-size:13px}.hist-key span:before{width:14px}
+.hist-dates label,.hist-dates output{font-size:14px}
+#market-chart .ledger{font-size:14px}#market-chart .ledger th:first-child{width:auto}#market-chart .ledger th{overflow-wrap:normal}
+#market-chart .chartwrap text{font-size:14px}}
+@media(max-width:370px){.hist-dates label{grid-template-columns:100%}.hist-presets button{padding:7px 9px}#market-chart .ledger{font-size:13px}}
+@media print{.hist-dates,.hist-options,.hist-presets{display:none}#market-chart{break-inside:auto}#market-chart .chartwrap{break-inside:avoid}}
+</style>
 </head>
 <body id="top">
 <header><a href="./#investing">← Matt’s projects</a><span><i></i>Singapore &nbsp;/&nbsp; Personal finance</span><time datetime="2026-12-20">20 Dec 2026</time></header>
 <main>
 
 <div class="hero"><h1>The rational case<br>for long-term<br><em>investing</em></h1><div class="dek">You’ve made your first SRS contribution. At DBS, a full year’s interest on S$15,300 comes to S$7.65. What could you do with the money instead?<br><a href="#srs">SRS walkthrough ↓</a><a href="#reference">Calculators and guides ↓</a></div></div>
-<div class="layout"><nav aria-label="In this guide"><strong>The argument</strong><a href="#invest"><span>01</span>What you own</a><a href="#growth"><span>02</span>What time buys you</a><a href="#evidence"><span>03</span>Where returns come from</a><a href="#strategy"><span>04</span>Why an index fund?</a><a href="#plan"><span>05</span>How much and when</a><a href="#mistakes"><span>06</span>Seven common mistakes</a><a href="#srs"><span>07</span>Investing through SRS</a><a href="#next"><span>↳</span>Next December</a><strong>Calculators and guides</strong><a class="ref-item" href="#topups"><span>A</span>CPF or SRS?</a><a class="ref-item" href="#why"><span>B</span>How much is spare?</a><a class="ref-item" href="#options"><span>C</span>Where to keep cash</a><a class="ref-item" href="#cpf"><span>D</span>CPF and bonds</a><a class="ref-item" href="#income"><span>E</span>Retiring before 65</a><a class="ref-item" href="#index"><span>F</span>Comparing funds</a><a class="ref-item" href="#buy"><span>G</span>Cash and CPF orders</a></nav><article>
+<div class="layout"><nav aria-label="In this guide"><strong>The argument</strong><a href="#invest"><span>01</span>What you own</a><a href="#growth"><span>02</span>What time buys you</a><a href="#evidence"><span>03</span>What markets earned</a><a href="#strategy"><span>04</span>Why an index fund?</a><a href="#plan"><span>05</span>How much and when</a><a href="#srs"><span>06</span>Investing through SRS</a><a href="#mistakes"><span>07</span>After you buy</a><a href="#next"><span>↳</span>Next December</a><strong>Calculators and guides</strong><a class="ref-item" href="#topups"><span>A</span>CPF or SRS?</a><a class="ref-item" href="#why"><span>B</span>How much is spare?</a><a class="ref-item" href="#options"><span>C</span>Where to keep cash</a><a class="ref-item" href="#cpf"><span>D</span>CPF and bonds</a><a class="ref-item" href="#income"><span>E</span>Retiring before 65</a><a class="ref-item" href="#index"><span>F</span>Comparing funds</a><a class="ref-item" href="#buy"><span>G</span>Cash and CPF orders</a></nav><article>
 <section id="invest">
 <div class="chapter">01 &nbsp; Investing and speculation</div>
 <h2>You’ve put S$15,300 into SRS. Now what?</h2>
 <p>It’s December. You’ve just made your first contribution to the Supplementary Retirement Scheme (SRS). You put in the <a href="https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/special-tax-schemes/srs-contributions">full S$15,300</a> a Singapore citizen or permanent resident can contribute this year.</p>
-<p>You did it for the tax relief. Out of curiosity, you check what the bank will pay you on that money.</p>
+<p>You did it for the tax relief. If the whole contribution qualifies, it reduces your taxable income by S$15,300. How much tax that saves depends on your <a href="#tax-calc">tax bracket</a>. Out of curiosity, you check what the bank will pay you on the money.</p>
 <p>At <a href="https://www.dbs.com.sg/treasures/investments/fx-and-cash-management/supplementary-retirement-scheme">DBS’s SRS cash rate of 0.05% a year</a>, a full year’s interest comes to <strong>S$7.65</strong>.</p>
-<p>The contribution is what counts for tax relief. To invest the money, you have to give a separate instruction. You can take your time over that decision, even if it’s already New Year’s Eve.</p>
+<p>Your contribution is in. Buying an investment takes a separate instruction, and there’s no 31 December deadline for that purchase. You have time to think about what you’d actually like to own.</p>
 <p>For many of us, the sticking point is the stock market itself. Isn’t buying shares a bit like gambling? If you buy a share for S$10 and sell it to me for S$15, haven’t you just made S$5 at my expense?</p>
 <h3>Suppose I bought your fruit tree</h3>
 <p>You planted it ten years ago. Every season you sold the fruit. Now you’re moving house and I offer to buy the tree.</p>
@@ -218,7 +256,7 @@ nav a{padding:4px 0}
 <p>Say your household spends S$500 a month on groceries. Today, S$15,300 would cover just over thirty months.</p>
 <p>Now imagine you’re retiring thirty years from today. If prices rise by 2.5% a year, the same basket of groceries will cost about S$1,049 a month. That rise in prices is <strong>inflation</strong>.</p>
 <p>If the cash in SRS earned 0.05% throughout, you’d have S$15,531. The balance has gone up, yet it buys less than fifteen months of groceries. What would it take to keep all thirty?</p>
-<figure>
+<p>Try a few different rates of return. A <strong>return</strong> is the change in the value of your investment plus any income it pays you. In this illustration, we reinvest all the income. Each rate stays the same for thirty years so you can see what a few percentage points do.</p><figure>
 <div class="figure-title">What S$15,300 could buy after 30 years</div>
 <div class="caption">Annual return on the left. Purchasing power in today’s dollars on the right. Inflation stays at 2.5% in this example.</div>
 <div class="bars"><span>0%</span><i style="--w:13.14%"></i><b>$7,294</b><span>2.5%</span><i style="--w:27.56%"></i><b>$15,300</b><span>5%</span><i style="--w:56.78%"></i><b>$31,525</b><span>7%</span><i style="--w:100.00%"></i><b>$55,525</b></div>
@@ -243,15 +281,15 @@ nav a{padding:4px 0}
 <p><strong>3. Put the two together.</strong> At 7% growth and 2.5% inflation, buying power grows by roughly 4.39% a year. Divide 1.07 by 1.025, then subtract one.</p><table class="ledger"><thead><tr><th>Years</th><th>Balance</th><th>In today’s dollars</th></tr></thead><tbody><tr><th scope="row">0</th><td>S$15,300</td><td>S$15,300</td></tr><tr><th scope="row">10</th><td>S$30,097</td><td>S$23,512</td></tr><tr><th scope="row">20</th><td>S$59,206</td><td>S$36,132</td></tr><tr><th scope="row">30</th><td>S$116,468</td><td>S$55,525</td></tr></tbody></table></div></details>
 <h3>What would you do with the time?</h3>
 <p>One year’s contribution at 5% would buy about five years of groceries in retirement. Now imagine setting aside the same S$15,300 at the end of every year for thirty years. At 5% after fees, those contributions would grow to about <strong>S$1.02 million</strong>.</p>
-<p>With inflation at 2.5%, that’s roughly <strong>S$485,000 in today’s money</strong>, before tax on withdrawals. You’d have put in S$459,000 over the years. The rest of the million would have come from investment returns.</p>
+<p>With inflation at 2.5%, that’s roughly <strong>S$485,000 in today’s money</strong>, before tax on withdrawals. You’d have put in S$459,000 over the years. The other S$558,000 or so would have come from investment returns.</p>
 <p>Suppose CPF LIFE, the monthly income for life paid from your Central Provident Fund (CPF) savings, covers most of your bills. Another S$1,500 a month in today’s money would close the gap. That’s S$18,000 in the first year, or about 3.7% of S$485,000.</p>
-<p>Suddenly the question you can ask at work is a different one. If you’d prefer a four-day week, how much of your salary do you actually need?</p>
+<p>That gives you a way to think about working less. If you’d like to go part-time before CPF LIFE starts, how many years of bills would your other savings have to cover? Remember that access to SRS is <a href="#contribute">restricted before retirement</a>.</p>
 <details class="aside" id="work"><summary>When could you afford to work less?</summary><div class="extra">
 <p>To cover S$18,000 in the first year by drawing 4% of your savings, you’d need S$450,000. At 3%, you’d need S$600,000.</p>
 <p>The <a href="#income">4% rule</a> starts with 4% of the original pot, then adjusts that dollar amount for inflation. It’s a planning estimate. How long the money lasts depends on your investments, your spending and when the bad years come.</p>
-<p>Even before you reach that sum you have options. If you earn S$750 a month from part-time work, you only need S$750 from savings for each month you work. That idea is sometimes called <strong>Barista FIRE</strong>. If your existing savings can grow to your target by retirement without more contributions, you might only need to earn enough for today’s expenses. That’s <strong>Coast FIRE</strong>. FIRE stands for financial independence, retire early.</p>
+<p>Even before you reach that sum you have options. If you earn S$750 a month from part-time work, you only need S$750 from savings for each month you work. People aiming for financial independence and early retirement (FIRE) sometimes call that <strong>Barista FIRE</strong>. If your existing savings can grow to your target by retirement without more contributions, you might only need to earn enough for today’s expenses. That’s <strong>Coast FIRE</strong>.</p>
 <p>In Singapore the dates matter. If you stop work at 60, you may need to cover several years of bills before CPF LIFE starts. Check when you can withdraw from SRS without a penalty too.</p></div></details>
-<p>There’s a catch with every calculation so far. I got to type 5% or 7% into a box. Where would a return like that actually come from?</p></section>
+<p>It’s easy to type 5% or 7% into a calculator. Where would a return like that actually come from?</p></section>
 <section id="evidence"><div class="chapter">03 &nbsp; Where returns come from</div>
 <h2>What makes a business worth more in thirty years?</h2>
 <p>Walk past the coffee shop at eight in the morning. Five people are in the queue. Two look at their watches and leave.</p>
@@ -262,135 +300,160 @@ nav a{padding:4px 0}
 <p>The landlord notices the longer queue too. He might put up the rent. The stall next door could buy the same machine and cut its prices. The shop might raise prices when beans cost more, but only as far as customers will let it.</p>
 <p>That’s why a growing economy and a rising stock market can part company. Some of the benefit goes to workers and customers. What matters to you is the profit left for each share you own and the price you paid for it.</p>
 <p>More people buying shares through their retirement accounts can push prices up today. That alone doesn’t give the shop one more customer. Over a lifetime, the reason to own the shop is what it can earn.</p>
-<h3>Has owning businesses actually paid off?</h3>
-<p>Over the full 126 years from 1900 to 2025, shares beat inflation, bonds and short-term government loans in every country with continuous records in the <a href="https://www.ubs.com/global/en/media/display-page-ndp/en-20260303-global-investment-returns-yearbook-2026.html">UBS study</a>. Nobody has 126 years to wait.</p>
-<p>So try a tougher starting date. Imagine investing at the beginning of 2000, just before the dot-com bubble burst. The <strong>S&amp;P 500</strong>, a measure of how 500 leading US companies perform, <a href="https://advisor.morningstar.com/Principia/pdf/MorningstarAbsoluteReturn_8_9_11.pdf#page=2">lost about 0.95% a year</a> in US dollars over the next ten years, even with dividends reinvested. The global financial crisis was part of that decade. From October 2007 to March 2009, <a href="https://www.msci.com/indexes/index/892400/msci-acwi-index">global shares</a> fell roughly 58% in US dollars.</p>
-<p>What if you’d owned shares worldwide and stayed invested for the full 25 years from the start of 2000 to the end of 2024? <a href="https://www.ubs.com/global/en/wealthmanagement/insights/2025/global-investment-returns-yearbook.html">UBS found</a> that global shares earned the equivalent of <strong>3.5% a year after inflation</strong>. At that rate, your buying power would have more than doubled. A Singapore household’s result also depends on local prices and exchange rates.</p>
-<h3>What would a Singapore investor have seen?</h3>
-<p>Here’s a more recent example in Singapore dollars. The <strong>MSCI All Country World Index</strong> tracks large and medium-sized companies in developed and emerging markets. Take the same S$15,300 and follow the index from the end of 2011 through 2025 with dividends reinvested. We’re using today’s sum to illustrate past market returns, independent of past SRS limits.</p>
-<figure id="market-chart">
-<div class="figure-title">S$15,300 in global shares, 2011–2025</div>
-<p class="caption">The upper chart shows the balance each December. The lower one shows how much it rose or fell that year.</p>
-<div class="chartwrap">
-<svg viewBox="0 0 360 234" role="img" aria-labelledby="graph-title graph-desc">
-<title id="graph-title">Year-end value and annual returns of the MSCI All Country World Index in Singapore dollars</title><desc id="graph-desc">S$15,300 at the end of 2011 grew to about S$66,689 in 2025, with year-end losses in 2018 and 2022.</desc>
-<text x="33" y="124" text-anchor="end">$15k</text><path d="M39 120 H348" stroke="#c7d0c7"/><text x="33" y="94" text-anchor="end">$30k</text><path d="M39 90 H348" stroke="#c7d0c7"/><text x="33" y="64" text-anchor="end">$45k</text><path d="M39 60 H348" stroke="#c7d0c7"/><text x="33" y="34" text-anchor="end">$60k</text><path d="M39 30 H348" stroke="#c7d0c7"/>
-<polyline points="42,119.40 63.5,116.52 85,107.51 106.5,103.55 128,101.44 149.5,96.67 171,88.84 192.5,93.49 214,79.43 235.5,69.36 257,52.49 278.5,70.80 300,54.81 321.5,34.34 343,16.62" fill="none" stroke="#006656" stroke-width="2.5"/>
-<circle cx="42" cy="119.40" r="2.7" fill="#006656"/><circle cx="63.5" cy="116.52" r="2.7" fill="#006656"/><circle cx="85" cy="107.51" r="2.7" fill="#006656"/><circle cx="106.5" cy="103.55" r="2.7" fill="#006656"/><circle cx="128" cy="101.44" r="2.7" fill="#006656"/><circle cx="149.5" cy="96.67" r="2.7" fill="#006656"/><circle cx="171" cy="88.84" r="2.7" fill="#006656"/><circle cx="192.5" cy="93.49" r="2.7" fill="#006656"/><circle cx="214" cy="79.43" r="2.7" fill="#006656"/><circle cx="235.5" cy="69.36" r="2.7" fill="#006656"/><circle cx="257" cy="52.49" r="2.7" fill="#006656"/><circle cx="278.5" cy="70.80" r="2.7" fill="#006656"/><circle cx="300" cy="54.81" r="2.7" fill="#006656"/><circle cx="321.5" cy="34.34" r="2.7" fill="#006656"/><circle cx="343" cy="16.62" r="2.7" fill="#006656"/>
-<text x="33" y="157" text-anchor="end">20%</text><text x="33" y="184" text-anchor="end">0%</text><text x="33" y="211" text-anchor="end">−20%</text>
-<path d="M39 180 H348" stroke="#75867e"/><rect x="56.5" y="167.31" width="14" height="12.690000000000001" fill="#338879"/><rect x="78" y="143.6445" width="14" height="36.3555" fill="#338879"/><rect x="99.5" y="167.418" width="14" height="12.582" fill="#338879"/><rect x="121" y="173.8845" width="14" height="6.115500000000001" fill="#338879"/><rect x="142.5" y="166.716" width="14" height="13.284" fill="#338879"/><rect x="164" y="160.182" width="14" height="19.818" fill="#338879"/><rect x="185.5" y="180" width="14" height="10.2735" fill="#a13e20"/><rect x="207" y="146.3985" width="14" height="33.6015" fill="#338879"/><rect x="228.5" y="160.7355" width="14" height="19.2645" fill="#338879"/><rect x="250" y="151.7715" width="14" height="28.2285" fill="#338879"/><rect x="271.5" y="180" width="14" height="25.353" fill="#a13e20"/><rect x="293" y="152.74349999999998" width="14" height="27.256500000000003" fill="#338879"/><rect x="314.5" y="150.9615" width="14" height="29.038500000000003" fill="#338879"/><rect x="336" y="159.31799999999998" width="14" height="20.682000000000002" fill="#338879"/>
-<text x="42" y="229" text-anchor="middle">2011</text><text x="128" y="229" text-anchor="middle">2015</text><text x="214" y="229" text-anchor="middle">2019</text><text x="278.5" y="229" text-anchor="middle">2022</text><text x="343" y="229" text-anchor="middle">2025</text>
-<path id="year-mark" d="M343 7 V211" stroke="#a13e20" stroke-dasharray="3 3"/><circle id="year-dot" cx="343" cy="16.62" r="4.7" fill="#a13e20" stroke="white" stroke-width="1.5"/>
-</svg></div>
-<label class="scrub">Explore a year <input id="year-pick" type="range" min="2012" max="2025" step="1" value="2025"></label>
-<output id="year-read" for="year-pick" aria-live="polite">2025 · Up 15.32% from S$57,830 to S$66,689.</output>
-<figcaption>Calculated from <a href="https://www.msci.com/documents/10199/255599/msci-acwi-with-developed-markets-100-hedged-to-sgd-index.pdf#page=1">MSCI’s calendar-year returns</a> in the “MSCI ACWI (SGD)” column, with dividends reinvested after assumed taxes. Figures use rounded annual data. They exclude fund fees and inflation. You can’t buy an index directly.</figcaption>
+<h3>What would an investor in Singapore have earned?</h3>
+<p>A single coffee shop tells us how a business might grow. To see what investors actually earned, we need a way to follow many businesses at once. An <strong>index</strong> keeps score for a group of shares. A fund can buy those shares for you.</p>
+<p>Imagine two friends in Singapore. Each invests S$15,300 once and puts every dividend back into shares. One buys Singapore companies. The other buys companies around the world, including some in Singapore. We’ll use today’s SRS amount for comparison, regardless of earlier contribution limits. Both friends check their balances in <strong>Singapore dollars</strong>.</p>
+<p>We’ll use two indices published by MSCI, a company that tracks markets. <strong>MSCI Singapore</strong> follows large and medium-sized Singapore companies. The <strong>MSCI All Country World Index (ACWI)</strong> follows companies of similar sizes across developed and emerging markets. Funds tracking local and global shares are available to Singapore investors. We’ll use the indices before fees so we can compare the markets themselves.</p>
+<h3>A rough start in December 2021</h3>
+<p>A year later, the friend who bought Singapore shares has <strong>S$13,548</strong>. The one who bought global shares has <strong>S$12,427</strong>. Both started with S$15,300. Even after a better year in 2023, neither has the original sum back.</p>
+<p>By December 2024, both are ahead. Singapore shares are worth S$19,186 and global shares S$18,148. It took three years to see a December statement above the starting balance. By then the groceries cost more, too.</p>
+<p>Could the money still buy as much? Yes. In December 2021 prices, those balances were worth <strong>S$17,112 and S$16,187</strong> respectively. That’s what a recovery in buying power looks like.</p>
+<h3>What if they’d started ten years earlier?</h3>
+<p>Let’s open both friends’ statements for December 2025. This time, we’ll also see what they’d have if they had started in December 2011.</p>
+<table class="ledger"><thead><tr><th scope="col">Start date</th><th scope="col">Singapore</th><th scope="col">Global</th></tr></thead><tbody><tr><th scope="row">Dec 2021</th><td>S$23,938</td><td>S$20,929</td></tr><tr><th scope="row">Dec 2011</th><td>S$39,354</td><td>S$66,689</td></tr></tbody></table>
+<p>Singapore shares finished ahead over the four years. Global shares finished ahead over the fourteen. Same two markets, same final day. Change one date and the answer flips.</p>
+<p>The longer stretch was good for both. Singapore shares earned the equivalent of <strong>6.98% a year</strong> and global shares <strong>11.09%</strong>. After allowing for rising prices in Singapore, that left annual gains in buying power of <strong>5.21% and 9.25%</strong>.</p>
+<p>Try ending the first example in 2023, then move the end to 2024. Tick the inflation box to see how much of the recovery you could spend. The dashed line marks your original S$15,300.</p>
+<figure id="market-chart" aria-labelledby="hist-title">
+<div class="figure-title" id="hist-title">What happened to S$15,300?</div>
+<p class="caption">Choose two Decembers. Both investments start at the end of the first year and stay invested until the end of the second.</p>
+<div class="hist-presets" role="group" aria-label="Example holding periods"><button type="button" data-span="2021,2025" aria-pressed="true">2021–25</button><button type="button" data-span="2011,2025" aria-pressed="false">2011–25</button><button type="button" data-span="2017,2023" aria-pressed="false">2017–23</button></div>
+<div class="hist-dates">
+<label for="hist-from">Start <output id="date-from" for="hist-from">Dec 2021</output><input type="range" min="2011" max="2024" step="1" value="2021" id="hist-from" aria-label="Start year"></label>
+<label for="hist-to">End <output id="date-to" for="hist-to">Dec 2025</output><input type="range" min="2012" max="2025" step="1" value="2025" id="hist-to" aria-label="End year"></label>
+</div>
+<div class="hist-options"><label for="hist-real"><input type="checkbox" id="hist-real"> Adjust for Singapore inflation</label></div>
+<div id="hist-note" class="hist-note">Four years in Singapore dollars</div>
+<div class="hist-key"><span>Singapore</span><span id="hist-global">Global</span><span>Starting sum</span></div>
+<div class="chartwrap"><svg id="hist-svg" viewBox="0 0 380 206" role="img" aria-label="Year-end balances in Singapore dollars"></svg></div>
+<div aria-live="polite" aria-atomic="true">
+<table id="hist-table" class="ledger"><thead><tr><th>After 4 years</th><th>Singapore</th><th>Global</th></tr></thead><tbody><tr><th>Balance</th><td>S$23,938</td><td>S$20,929</td></tr><tr><th>Per year</th><td>11.84%</td><td>8.15%</td></tr><tr><th>Buying power</th><td>S$21,101</td><td>S$18,448</td></tr><tr><th>Per year after inflation</th><td>8.37%</td><td>4.79%</td></tr></tbody></table>
+<p id="hist-read" class="caption"></p></div>
+<details class="aside" id="history-log"><summary>See each year and the underlying numbers</summary><div class="extra">
+<p class="caption" id="annual-caption"></p>
+<table id="year-log" class="ledger"></table>
+<p id="world-result" class="caption"></p><p class="caption">Each year’s balance is the previous balance multiplied by one plus that year’s return. To get buying power, multiply by the starting December’s Consumer Price Index (CPI) and divide by the ending December’s CPI. The annual rate is the constant rate that would produce the same change over the selected years.</p></div></details>
+<figcaption>Sources include <a href="https://www.msci.com/documents/10199/291b7114-e785-49aa-abc4-cf6e7bf32283#page=1">MSCI Singapore and MSCI World</a>, the unhedged <a href="https://www.msci.com/documents/10199/255599/msci-acwi-with-developed-markets-100-hedged-to-sgd-index.pdf#page=1">MSCI ACWI (SGD) column</a> and <a href="https://www.rateinflation.com/consumer-price-index/singapore-historical-cpi/">Singapore’s December CPI</a>. Returns include reinvested dividends after assumed withholding taxes. They exclude fund fees, trading costs and SRS withdrawal tax. The data cover complete calendar years from 2012 to 2025.</figcaption>
 </figure>
-<p>The S$15,300 grew to about <strong>S$66,689</strong> without another contribution. It was a good stretch for shares. The interesting bit is what happened along the way.</p>
-<p>Look at 2020. The index finished the year up 14.27%, yet between 19 February and 23 March it fell 30.53%. The person investing for retirement could leave the money alone. The one who’d invested a S$20,000 renovation payment at the February high would have been S$6,100 short if the bill came due on 23 March.</p>
-<p>Or suppose you had the rotten luck to start at the end of 2021. Your S$15,300 fell to S$12,427 in the first year. It was still below S$15,300 at the end of 2023. By the end of 2025 it was worth about <strong>S$20,929</strong>. You took part in the recovery simply by staying invested.</p>
-<details class="aside"><summary>How did Singapore, US and global shares compare?</summary><div class="extra"><p>Here’s how three often-quoted indices did over a more recent ten years, ending 30 November 2026. Each rate is the steady annual return that would have given you the same result over that decade.</p>
-<dl class="budget returns">
-<div><dt><a href="https://www.msci.com/documents/10199/255599/msci-acwi-with-developed-markets-100-hedged-to-sgd-index.pdf#page=1">MSCI All Country World</a><small>Global shares</small></dt><dd>10.80% in SGD</dd></div>
-<div><dt><a href="https://www.ssga.com/sg/en/individual/etfs/state-street-spdr-straits-times-index-etf-es3">Straits Times Index</a><small>30 leading Singapore-listed companies</small></dt><dd>10.10% in SGD</dd></div>
-<div><dt><a href="https://www.ssga.com/sg/en/institutional/etfs/state-street-spdr-sp-500-etf-trust-s27">S&amp;P 500</a><small>US shares</small></dt><dd>14.68% in USD</dd></div>
-</dl>
-<p class="caption">These index returns include reinvested dividends. Tax conventions vary. The US figure is in US dollars. What you’d have earned in Singapore dollars (SGD) also depends on the exchange rate.</p>
+<h3>Can recovery take longer than three years?</h3>
+<p>Yes. Try December 2017 to December 2023. After six years, the Singapore investment was worth S$14,413 and the global one S$23,811. The Singapore investment had actually crossed S$15,300 in 2019, then fallen below it again. The date you need the money matters as much as the date you invest.</p>
+<details class="aside" id="long-history"><summary>What about the dot-com crash in 2000?</summary><div class="extra">
+<p>To see a much longer wait, follow one market all the way through. The <a href="https://www.spglobal.com/spdji/en/indices/equity/sp-500/">S&amp;P 500</a> tracks 500 leading US companies. This example uses US dollars and US prices throughout.</p>
+<p>Say you invested US$100 at the end of 1999, before the bubble in internet shares burst. With dividends reinvested, you first finished a year above US$100 in 2006. Then came the financial crisis. At the end of 2009 you had about US$91, enough to buy what US$71 bought when you started.</p>
+<p><strong>2013 was the first year-end when you’d recovered your buying power.</strong> By the end of 2024, you had US$639, worth about US$341 in 1999 dollars. Over those 25 years, that works out to 7.70% a year before inflation and 5.02% after it. Calculated from <a href="https://www.slickcharts.com/sp500/returns">annual returns including dividends</a> and <a href="https://www.bls.gov/regions/northeast/data/consumerpriceindex_us_table.htm">US consumer prices</a>.</p>
+<p>You may also have seen <a href="https://www.ubs.com/global/en/wealthmanagement/insights/2025/global-investment-returns-yearbook.html">UBS’s figure of 3.5% a year after inflation</a> for 2000–2024. That study covers shares worldwide. It answers a different question from how long the S&amp;P 500 took to recover.</p>
 </div></details>
-<h3>What can we reasonably count on?</h3>
-<p>We can’t put a date on a recovery. We can choose which money has to be there on a particular date. Keeping the renovation money safe gives the retirement money time to earn a return.</p>
-<p>Consider how much you’d have had to predict in 2011 to pick the most successful businesses of the next fourteen years. Which phone makers would survive? Who would make money from cloud computing? Whose chips would end up in all those data centres?</p>
-<p>You could have been wrong about all three and still owned the companies that got them right. That’s the most useful thing about the S$15,300 example. It followed a whole market. How do you actually buy one?</p></section>
-<section id="strategy"><div class="chapter">04 &nbsp; Investing through an index</div>
+<p>Even checking every December hides quite a bit. Global shares finished 2020 up 14.27% in Singapore dollars. Between 19 February and 23 March, they fell 30.53%. Someone who’d invested a S$20,000 renovation payment at the February high would have been about S$6,100 short in March. The same person’s retirement savings could have stayed invested all year.</p>
+<p>Over the full 126 years from 1900 to 2025, the <a href="https://www.ubs.com/global/en/media/display-page-ndp/en-20260303-global-investment-returns-yearbook-2026.html">UBS Global Investment Returns Yearbook</a> found that shares beat inflation, bonds and short-term government loans in every country with continuous records. Of course, nobody gets to pick the next fourteen years from a chart. You can choose which savings have time to ride them out.</p>
+<p>There’s another encouraging detail hidden in those two friends’ results. Neither had to predict which phone makers would survive, who would make money from cloud computing, or whose chips would end up in all those data centres. How do you invest that way?</p></section>
+<section id="strategy"><div class="chapter">04 &nbsp; Choosing what to own</div>
 <h2>How do you own the winners before you know who they are?</h2>
-<p>Suppose ten companies are competing for the same customers. You expect the industry to grow, but you can’t tell which of the ten will make the most money. You could buy a little of each.</p>
-<p>An <strong>index</strong> is a list drawn up according to rules, together with a way to measure how the group performs. A <a href="https://www.investor.gov/introduction-investing/investing-basics/glossary/index-fund">passive index fund</a> pools money from investors and buys shares to follow that list. You buy units of the fund. The fund does the buying, selling and record-keeping for you.</p>
-<h3>The list changes while you own it</h3>
-<p>Most broad global indices give larger companies more weight. Suppose a small holding worth S$10 in your fund grows to S$100. You already own that S$100. You didn’t need to notice the company in the news and decide when to buy more.</p>
-<p>It works in reverse too. A company that shrinks takes up less of the fund. It may eventually drop out as the list changes. You still bear the loss on the way down. The advantage is that your retirement doesn’t depend on that one company getting back on its feet.</p>
-<p>Your home, job and CPF savings may already tie much of your future to Singapore. A global fund gives you a share of businesses earning money in many other places too.</p>
-<h3>Could someone pick a better list for me?</h3>
-<p>Yes. The catch is choosing that person in advance. Over the fifteen years to June 2026, <a href="https://www.spglobal.com/spdji/en/documents/spiva/spiva-us-mid-year-2026.pdf#page=11">S&amp;P’s SPIVA study</a> found that 90.49% of actively managed US large-company funds trailed the S&amp;P 500. That’s one market and one period, but it’s a good reason to ask what you’re paying for.</p>
-<p>One percentage point a year sounds small. If costs reduce a steady 7% return to 6%, S$15,300 grows to S$87,875 in thirty years instead of S$116,468. That’s about S$28,600 gone, including the earnings you could have made on the fees.</p>
-<p>You can know the cost in advance. You may only find out decades later whether the manager was worth it.</p>
-<h3>What would I see in my account?</h3>
-<p>Usually just one line. An exchange-traded fund (ETF) trades on a stock exchange like a share. With cash, Vanguard FTSE All-World (VWRA) and iShares MSCI ACWI (ISAC) are examples that cover both developed and emerging markets.</p>
-<p>For the SRS example we’ll use a <strong>unit trust</strong>. You specify a dollar amount and find out the unit price later. The fund follows MSCI World, which covers developed markets. There’s a <a href="#index">short comparison of what each fund owns</a> if you’re deciding between them.</p>
-<p>One fund can solve the problem of which companies to own. It leaves you with a much more personal question. Where does your S$15,300 fit alongside your other savings?</p></section>
+<p>Suppose ten coffee shops are competing for the same customers. You expect people to keep buying breakfast, but you have no idea which shop will do best. You could buy a little of each.</p>
+<p>Spreading your money that way is called <strong>diversification</strong>. If one shop closes, you still own nine. It only goes so far, though. If they all depend on office workers in the same building, one large employer moving out could hurt all ten.</p>
+<p>You can spread the risk further by owning businesses in different industries and countries. If a company makes up 1% of what you own and goes bust, you lose 1% if everything else stays the same. A market-wide fall can still hit both friends at once, as it did in 2022.</p>
+<h3>Who chooses the companies?</h3>
+<p>You could read the accounts, decide which companies are worth buying at today’s prices and keep up with them. Even if you pick fifty, you’re still making an <strong>active</strong> decision about which shares to own and how much to put in each.</p>
+<p>Or you could pool your money with other investors in a <strong>fund</strong>. You buy units, each representing a small share of everything the fund owns. Now you have two ways to get the job done.</p>
+<p>In an <strong>actively managed fund</strong>, a manager chooses investments for you, often aiming to beat a particular index. In a <a href="https://www.investor.gov/introduction-investing/investing-basics/glossary/index-fund">passive index fund</a>, the manager aims to match an index as closely as possible. When the list changes, the fund adjusts its holdings.</p>
+<p>If you don’t want a second job researching companies, that last option is appealing. You still have one important choice to make.</p>
+<h3>Which market do you want to follow?</h3>
+<p>“Index fund” tells you how the fund invests. Check which index it follows to find out what you’ll own.</p>
+<ul>
+<li><strong>One industry.</strong> A technology index can hold dozens of companies that all depend on the same boom in spending.</li>
+<li><strong>One country.</strong> The <a href="https://www.ssga.com/sg/en/individual/etfs/state-street-spdr-straits-times-index-etf-es3">Straits Times Index</a> follows 30 leading Singapore-listed companies. It’s a different list from MSCI Singapore. The <a href="https://www.ssga.com/sg/en/institutional/etfs/state-street-spdr-sp-500-etf-trust-s27">S&amp;P 500</a> follows 500 leading US companies across many industries.</li>
+<li><strong>Many countries.</strong> <a href="https://www.msci.com/indexes/index/990100/msci-world-index">MSCI World</a> covers developed markets such as the US, Japan and Singapore. MSCI ACWI and FTSE All-World also include emerging markets such as India and China. These are classifications used by the index providers.</li>
+</ul>
+<p>Your salary, home and CPF savings may already tie much of your future to Singapore. Owning businesses elsewhere gives you other sources of income and growth. That’s a reason to choose a broad global fund even in years when Singapore shares do better.</p>
+<h3>What happens when a small company takes off?</h3>
+<p>Most broad indices give larger companies more weight. Imagine that S$10 of your investment is in one small company. Its shares rise tenfold. You now own S$100 of it, without ever having had to spot its potential in the news.</p>
+<p>It works in reverse, too. A company that shrinks takes up less of the fund. You still bear the loss if it eventually drops out. Your retirement just depends a little less on that one company getting back on its feet.</p>
+<h3>Would it pay to hire someone to beat the index?</h3>
+<p>Some managers do beat it. The difficulty is picking them in advance. Over the 15 years to June 2026, <a href="https://www.spglobal.com/spdji/en/documents/spiva/spiva-us-mid-year-2026.pdf#page=11">S&amp;P’s study of US funds</a> found that about nine in ten active funds investing in large US companies trailed the S&amp;P 500. That finding is specific to that market and period.</p>
+<p>One reason the comparison is tough is <strong>fees</strong>. <a href="https://www.moneysense.gov.sg/investments/unit-trusts-guide/">Funds pay for management and administration</a> out of the money they hold. You see the effect in the value of your units. A bank or investment platform may charge separately.</p>
+<p>Suppose two funds earn the same 7.10% a year before costs. One charges 0.10% a year and the other 1.10%. These are illustrative fees. The difference is <strong>one percentage point</strong>, or roughly S$153 in the first year on S$15,300.</p>
+<figure><div class="figure-title">How a yearly fee adds up over 30 years</div>
+<table class="ledger"><thead><tr><th>Annual fund cost</th><th>Return after costs</th><th>After 30 years</th></tr></thead><tbody><tr><th scope="row">0.10%</th><td>7%</td><td>S$116,468</td></tr><tr><th scope="row">1.10%</th><td>6%</td><td>S$87,875</td></tr></tbody></table>
+<figcaption>Same S$15,300 invested once. For simplicity we subtract each annual cost from the gross return and reinvest all earnings. You can <a href="#compound">try both returns</a> in the calculator.</figcaption></figure>
+<p>That’s about <strong>S$28,600</strong> over thirty years. The fee recurs, it grows as the fund grows, and the money spent on fees misses out on years of compounding. In this example the more expensive manager would have to earn 8.10% before costs to leave you with the same 7% as the cheaper fund.</p>
+<p>For someone who wants to own businesses without spending weekends studying them, that makes a low-cost, broad index fund a sensible starting point. Now you know what you’d buy. How much of your savings belongs in it?</p></section>
 <section id="plan"><div class="chapter">05 &nbsp; How much to invest and when</div>
-<h2>Where does SRS fit into your savings?</h2>
-<p>Suppose you’re still working, you have cash set aside for emergencies and your CPF savings will cover part of your retirement expenses. You don’t expect to draw on this S$15,300 for decades. This could be the part of your savings you put to work in shares.</p>
-<p>Someone about to retire who plans to spend the balance next year has a different priority. They could look at <a href="https://www.mas.gov.sg/bonds-and-bills/investing-in-singapore-savings-bonds">Singapore Savings Bonds</a>, which they can redeem monthly. The fact that you both qualified for the same tax relief tells you very little about how you should invest.</p>
-<h3>Two different risks</h3>
-<p>If all your money is in one company and it fails, you can lose everything. If that company is 1% of your fund and everything else holds steady, you lose 1%. That’s what spreading your money around, or <strong>diversifying</strong>, can do.</p>
-<p>What remains is the risk of a whole market falling together. That’s why it helps to keep enough cash for the next few years of planned expenses. You give the shares time to recover without putting the plans on hold.</p>
-<p>A flat deposit, wedding or school fees due in the next three years belong somewhere you can reach them on time. For money you could leave alone for ten years or more, shares deserve consideration. For the years in between, ask how much freedom you have to postpone the expense.</p>
-<h3>Put a dollar figure on a bad year</h3>
-<p>If the full S$15,300 is in shares, a 30% fall leaves S$10,710. Would you have to change anything about your life? Could you leave the fund alone? The answer depends as much on the money outside the account as on the money inside it.</p>
+<h2>When will you need the money?</h2>
+<p>Imagine you have S$200,000 in savings accounts and fixed deposits. One matures on Monday. You’ve renewed it three times, mostly because you haven’t decided what else to do with the money.</p>
+<p>Start by making a short list. Six months of essential expenses at S$3,000 a month comes to S$18,000. You’ve promised the contractor S$20,000. You’d also like the option of taking four months off work, another S$12,000.</p>
+<p>That’s <strong>S$50,000 to keep within reach</strong>. It buys you time off, a renovation and some breathing room between jobs. Earning a better rate on it is useful. Having the money when the bill arrives matters more.</p>
+<p>The remaining <strong>S$150,000</strong> is where you have a choice. You can <a href="#why">try your own numbers</a> below. For now, imagine a fall in share prices like the one in early 2020.</p>
+<h3>How much could you leave invested?</h3>
+<p>Put all S$150,000 in shares and a 30% fall takes S$45,000 off your balance. Put half in shares and keep half in a deposit, and the same fall costs you S$22,500. Could you carry on with your plans in either case?</p>
+<p>For a fixed expense in the next few years, a deposit that matures in time or <a href="https://www.mas.gov.sg/bonds-and-bills/investing-in-singapore-savings-bonds">Singapore Savings Bonds</a>, which you can redeem monthly, may suit you. For money you can leave alone for ten years or more, you have more time to wait through a downturn. In between, ask how much freedom you have to postpone the expense.</p>
+<p>The mix of shares, bonds and cash you choose is called your <strong>asset allocation</strong>. In Singapore, <a href="#cpf">CPF can cover part of the role of bonds</a> by providing a steady retirement income. Money you’ll use for housing, or can’t yet withdraw, won’t cover a gap between jobs today.</p>
+<h3>Back to the S$15,300 already in SRS</h3>
+<p>The S$200,000 in the bank is separate from your SRS balance. You’ve set aside the S$50,000, so you won’t have to sell your retirement investments to pay the contractor. Now you can judge how much of the SRS balance to put in shares.</p>
 <figure id="allocation"><div class="figure-title">What would a market fall mean for S$15,300?</div>
 <label class="scrub">Fall in share prices <input id="decline" aria-label="Fall in share prices" type="range" min="10" max="60" step="5" value="30"><output id="decline-size" for="decline" aria-live="polite">30%</output></label>
 <table class="ledger"><thead><tr><th>In shares</th><th>Loss</th><th>Balance</th></tr></thead><tbody><tr><th scope="row">100%</th><td>S$4,590</td><td>S$10,710</td></tr><tr><th scope="row">70%</th><td>S$3,213</td><td>S$12,087</td></tr><tr><th scope="row">50%</th><td>S$2,295</td><td>S$13,005</td></tr></tbody></table>
 <figcaption>The other rows show what happens if you leave part of the money in cash. Fees, interest and withdrawals are excluded.</figcaption></figure>
-<p>There’s no magic percentage. If 50% in shares lets someone stay invested through a fall that would make them sell at 70%, they’re likely to do better with the smaller amount.</p>
-<p>Your SRS account is just one part of the picture. In Singapore, <a href="#cpf">CPF can do some of the work of bonds</a> in retirement, although money set aside for housing or locked away until later can’t pay your bills today.</p>
+<p>Investing the whole SRS balance in shares would leave S$10,710 after a 30% fall. That may be manageable if you have decades before you’ll spend it. If you’re about to draw on SRS for living expenses, it may make sense to keep some of it in cash or bonds.</p>
+<p>For the rest of this example, assume you can comfortably leave all S$15,300 invested for retirement. You’ve decided on a broad share fund. Do you buy today?</p>
 <h3>Should you wait for a better price?</h3>
-<p>Imagine a unit costs S$10. You wait. It rises to S$14 and then crashes 20%. It now costs S$11.20. You called the crash correctly and still paid more.</p>
-<p><a href="https://corporate.vanguard.com/content/dam/corp/research/pdf/cost_averaging_invest_now_or_temporarily_hold_your_cash.pdf">Vanguard compared</a> investing a lump sum straight away with spreading it over three months. A year later, investing immediately came out ahead 68% of the time. The cash waiting to be invested earned nothing in that study. Your bank might pay you more.</p>
-
-<p>Waiting also means having to decide when to get back in. In a <a href="https://www.jpmorgan.com/insights/markets-and-economy/top-market-takeaways/tmt-back-to-school-3-principles-for-your-portfolio">J.P. Morgan illustration</a> covering July 2004 to July 2024, the S&amp;P 500 returned 10.5% a year. Missing just the ten best days cut that to 6.2%. Missing the worst days would have helped, of course. You only get the list of those days afterwards.</p><details class="aside"><summary>How buying the same amount each month works</summary><div class="extra">
+<p>Imagine a unit costs S$10. You wait. It rises to S$14 and then falls 20%. It now costs S$11.20. You called the fall correctly and still paid more.</p>
+<p>There’s also the option of buying in stages. <a href="https://corporate.vanguard.com/content/dam/corp/research/pdf/cost_averaging_invest_now_or_temporarily_hold_your_cash.pdf">Vanguard compared</a> investing a lump sum straight away with splitting it into three equal monthly purchases. A year later, investing immediately came out ahead 68% of the time. The cash waiting to be invested earned nothing in that study.</p>
+<p>The reason is fairly simple. If shares tend to rise over time, the money you leave on the sidelines misses out on some of that growth. A gradual start can still be worthwhile if it helps you follow through. Pick the dates in advance so that next month’s news doesn’t make the decision for you.</p>
+<details class="aside"><summary>Is investing monthly from my salary different?</summary><div class="extra"><p>Yes. When you invest on payday, you put each dollar to work as it arrives. Dividing up a lump sum means leaving some money you already have in cash.</p>
 <p>Suppose you invest S$600 each month. When units cost S$20, you buy 30. At S$15, you buy 40. At S$25, you buy 24. You’ve spent S$1,800 on 94 units, an average of S$19.15 each before fees.</p>
 <p>This is called dollar-cost averaging. You automatically buy more units when they’re cheaper. You can still lose money if the price falls below your average cost.</p></div></details>
-
-<p>If your money arrives monthly, investing monthly puts it to work as it arrives. If you already have the S$15,300, spreading out purchases means deliberately leaving some in cash for a while. That may be worth it if it helps you begin.</p>
-<p>For our example, the household has already set aside what it needs for the next few years. It has chosen a broad share fund for the full SRS contribution. That leaves a straightforward plan. Invest S$15,300 once and leave the dividends invested.</p></section>
-<section id="mistakes"><div class="chapter">06 &nbsp; Seven common mistakes</div>
-<h2>What’s worth paying attention to?</h2>
-<p>Once you’ve chosen a fund and a sum, most of the work is done. The tricky part is deciding which bits of news deserve a response. Here are seven thoughts you might have over the next year.</p>
-<h3>“Everyone’s going to use this product.”</h3>
-<p>You might be right. Everyone else might know it too. The coffee shop was a good business at both prices. What matters to a buyer is how much future success the price already assumes. A company can double its profits and disappoint investors who expected them to triple.</p>
-<h3>“I’ll buy when things settle down.”</h3>
-<p>Say the 20% fall you were waiting for finally arrives. The news is awful. Suddenly waiting for 30% sounds sensible. If that sounds familiar, choosing a date and an amount in advance can spare you a second round of guesswork.</p>
-<h3>“It’s only a paper loss.”</h3>
-<p>If S$10,000 falls to S$8,000, you still own the same number of units, but they’re worth S$2,000 less. You need a 25% rise to get back to S$10,000. Holding on lets you participate in a recovery. A single failing company might never recover. This is where the difference between a business and a broad market matters.</p>
-<h3>“I can always sell if I need the money.”</h3>
-<p>Selling a fund and taking the money out of SRS are two separate steps. The sale leaves you with cash inside SRS. For next June’s down payment, keep the money outside SRS and match the maturity of any deposit to the date you’ll need it.</p>
-<h3>“I’m just checking.”</h3>
-<p>There’s an excellent reason to open the app after your first purchase. You want to know the order went through and the money came from the right account. Once you’ve checked, what decision would tomorrow’s price help you make?</p>
-<h3>“My friend’s fund did much better.”</h3>
-<p>Have a look at what it owns. A global fund, a US fund and a technology fund might all have the same companies at the top of the list. Buying all three can leave you more dependent on last year’s winners than you intended.</p>
-<h3>“I’m still looking for the cheapest platform.”</h3>
-<p>A fee difference of 0.10 percentage points is S$15.30 a year on S$15,300. On S$500,000 it’s S$500. Check the costs, especially fixed charges on small orders. You can revisit the finer points when there’s more money at stake.</p>
-<p>At this point you can explain your choice in a sentence.</p>
-<p><strong>I’m putting my S$15,300 SRS contribution into a broad fund because I want a share of what those businesses earn, and I can leave it there through a bad year.</strong></p>
-<p>If that describes your situation, the remaining job is a practical one. How do you get the money from your SRS account into the fund?</p></section>
-<section id="srs"><div class="chapter">07 &nbsp; Putting the plan into practice</div>
+<details class="aside"><summary>What if I sell and buy back when things look better?</summary><div class="extra"><p>You have to get the timing right twice. Some of the best days can pass while you’re waiting to get back in. In a <a href="https://www.jpmorgan.com/insights/markets-and-economy/top-market-takeaways/tmt-back-to-school-3-principles-for-your-portfolio">J.P. Morgan illustration</a> covering July 2004 to July 2024, the S&amp;P 500 returned 10.5% a year. Missing just the ten best days cut that to 6.2%. Missing the worst days would have helped, of course. You only get the list of those days afterwards.</p></div></details>
+<p>In our example, you’ve decided to invest the full S$15,300 in one go. The next time you open your banking app, what exactly do you do?</p></section>
+<section id="srs"><div class="chapter">06 &nbsp; Putting the plan into practice</div>
 <h2>How to invest your S$15,300 through SRS</h2>
 <p>Start in your banking app. Look for <strong>S$15,300 available in SRS cash</strong>. If you’re unsure whether the transfer went through, <a href="#srs-check">check your contribution history</a>.</p>
 <p><strong>Leave the money in SRS.</strong> When you place the order, you’ll tell the platform to collect payment directly from that account.</p>
 <h3 id="first-order">One purchase through POEMS</h3>
-<p>You can pay a platform to choose and maintain a mix of funds for you, or place the order yourself. The example below uses the second option. <a href="https://www.poems.com.sg/srs/">POEMS</a> is the platform where you place the order. The bank continues to run your SRS account.</p>
-<p>The fund in this example is <a href="https://www.poems.com.sg/fund-finder/amundi-index-msci-world-a12s-c-sgd-565001/">Amundi Index MSCI World A12S (C) SGD</a>. It’s a <strong>unit trust</strong>. You buy units in a pool of shares, and the fund reinvests dividends for you. You enter how many dollars to invest and learn the price per unit later.</p>
-<p>The global index in Part 3 includes emerging markets. This fund follows <strong>MSCI World</strong>, which covers developed markets such as the US and Japan. It leaves out emerging markets such as India and China. If you want both groups, there’s a <a href="#em">two-fund example</a> below. You can also start with one fund and decide later whether to add the second.</p>
-<p>Why use POEMS here? For an online purchase you make yourself, <a href="https://www.poems.com.sg/unit-trusts/faq/">POEMS charges no sales or platform fee</a>. The <a href="https://www.amundi.com.sg/dl/doc/monthly-factsheet/LU2420245917/ENG/SGP/RETAIL/AMUNDI#page=3">fund’s 0.10% annual cost</a> works out to about S$15.30 a year on S$15,300. Check bank charges too. For comparison, <a href="https://endowus.com/pricing">Endowus Fund Smart</a> charges up to 0.30% a year for a single fund, or up to S$45.90 on the same amount, on top of fund costs.</p>
+<p>Your bank holds the SRS cash. <a href="https://www.poems.com.sg/srs/">POEMS</a> is the investment platform you’ll use to place the order. Amundi runs the fund. Those are the three names you’ll see as you go along.</p>
+<p>Look for <a href="https://www.poems.com.sg/fund-finder/amundi-index-msci-world-a12s-c-sgd-565001/">Amundi Index MSCI World A12S (C) SGD</a>. It’s available through SRS, accepts an order in Singapore dollars and automatically reinvests dividends.</p>
+<p>There is one difference from the global example in Part 3. This fund follows <strong>MSCI World</strong>, which covers developed markets. It leaves out emerging markets such as China and India. You can see how MSCI World did under the <a href="#history-log">year-by-year figures</a>. If you want both groups, use the <a href="#em">two-fund version</a> in place of this order.</p>
+<p>The fund is a <strong>unit trust</strong>. You tell POEMS how many dollars to invest. The fund works out the price per unit later, so you won’t know the exact number of units when you click Buy.</p>
+<h3>What are you paying for?</h3>
+<p>For this online order you place yourself, <a href="https://www.poems.com.sg/unit-trusts/faq/">POEMS charges no sales or platform fee</a>. Amundi deducts <a href="https://www.amundi.com.sg/dl/doc/monthly-factsheet/LU2420245917/ENG/SGP/RETAIL/AMUNDI#page=3">annual fund costs of 0.10%</a> within the fund. That works out to about S$15.30 on a constant S$15,300 balance.</p>
+<p>For comparison, <a href="https://endowus.com/pricing">Endowus Fund Smart</a> charges up to 0.30% a year for a single fund. That’s up to S$45.90 on top of the fund’s own costs. For one purchase you’re happy to manage yourself, the difference in platform fees is why we’re using POEMS here.</p>
+<h3>Place the order</h3>
 <div class="steps">
 <ol>
 <li><strong>Set up POEMS.</strong> Open an individual account if needed and complete any <a href="https://www.poems.com.sg/faq/general/online-forms/customer-account-review-car-customer-knowledge-assessment-cka-form/">knowledge assessment</a> requested. You’ll need your SRS account number.</li>
 <li><strong>Link your SRS account.</strong> In POEMS 3, go to Me → Bank A/C Information. On <a href="https://www.poems.com.sg/faq/trading/cpf/how-can-i-trade-using-my-cpf/">POEMS 2.0</a>, use My Settings → My Account → Bank A/C Information. Enter your SRS bank and account number. Wait for confirmation.</li>
 <li><strong>Find the fund.</strong> In POEMS 2.0, go to Trade → Unit Trust. Search for <strong>565001</strong>. Check the full name, including A12S and SGD, and read the fund documents before choosing Buy.</li>
-<li><strong>Choose SRS-IA as the payment source.</strong> Check that you’re spending SRS money. Enter <strong>S$15,300</strong>. Check that your available SRS cash covers the order and any bank charges. Review the amount, fees and payment source before submitting once.</li>
+<li><strong>Choose SRS-IA as the payment source.</strong> This tells POEMS to debit your SRS account. Assuming no separate bank charge, enter <strong>S$15,300</strong>. If your bank collects a charge from the same balance, leave enough to cover it. Review the amount, fees and payment source before submitting once.</li>
 <li><strong>Check the purchase.</strong> Look for the order in POEMS before trying again. Once it settles, you should see a S$15,300 debit in SRS and units in POEMS. If the price were S$2.50 a unit, you’d own 6,120 units before any charges.</li>
 </ol>
 </div>
-<p>At that example price, 6,120 units × S$2.50 accounts for the full S$15,300. The actual number of units will depend on the price you get. A near-zero SRS cash balance now makes sense. You own the fund.</p>
-<h3 class="year-check" id="srs-check">Have I already contributed to SRS this year?</h3>
+<p>If your SRS cash balance is now close to zero, where did the money go? In this example, <strong>6,120 units × S$2.50 = S$15,300</strong>. Your bank shows the cash that’s left. POEMS shows what you bought with it.</p>
+<h3 class="year-check" id="srs-check">How do I check what I’ve already contributed this year?</h3>
 <p>In <a href="https://www.dbs.com.sg/personal/accounts/supplementary-retirement-scheme">DBS digibank</a>, open your SRS account and check <strong>Balance contribution limit</strong>. If your annual limit is S$15,300 and the remaining limit is zero, you’ve used it all for the year. At other banks, check <a href="https://www.ocbc.com/personal-banking/ls_personal/help-and-support/investments/srs">contributions from 1 January</a> and allow for pending transfers.</p>
 <p><strong>The cash balance alone won’t tell you.</strong> You might have contributed and invested the whole sum. Match SRS investment debits to purchases in <a href="https://www.poems.com.sg/release-notes/poems-online-services-quick-reference-guide/">POEMS 2.0 → Acct Mgmt → e-Statements</a>. Check recent orders as well, since <a href="https://www.poems.com.sg/faq/products-services/unit-trust/when-will-i-receive-my-unit-trust-statement/">monthly statements</a> can lag.</p>
 
 </section>
+<section id="mistakes"><div class="chapter">07 &nbsp; After your first purchase</div>
+<h2>What would make you change your mind?</h2>
+<p>A week later, the price is S$2.45. You still own 6,120 units, now worth S$14,994. You’ve finished the paperwork and you’re down S$306. Did you make a mistake?</p>
+<p>Go back to why you bought the fund. You wanted a share of what thousands of businesses might earn over the next few decades. A week’s price movement tells you very little about that. A change in when you need the money could matter a great deal.</p>
+<p>Here are seven thoughts worth a second look before you place another order.</p>
+<h3>“It’s only a paper loss.”</h3>
+<p>The S$306 is a real change in what you could sell for today. Selling would leave you with S$14,994 in SRS cash before fees. Holding on means you still own 6,120 units. If the price returns to S$2.50, you’re back to S$15,300. A useful question is whether the fund still suits the job you bought it for.</p>
+<h3>“I can always sell if I need the money.”</h3>
+<p>You can sell the units. Getting the money out of SRS is a separate decision. An <a href="#contribute">early withdrawal</a> normally attracts tax on the full amount and a 5% penalty. That’s why the renovation money stayed in the bank.</p>
+<h3>“I’ll sit this out until things settle down.”</h3>
+<p>Say you sell after a 20% fall. Everything you read is gloomy. Would you buy back tomorrow if the price rose 5%? What if it fell another 5%? If a bad month has revealed that you put too much in shares, revisit the <a href="#allocation">amount you can live with</a> before trying to guess the next move.</p>
+<h3>“Everyone’s going to use this product.”</h3>
+<p>You might be right. Everyone else might know it too. The coffee shop earned the same profit whether you paid S$10,000 or S$30,000 for your stake. What matters to a buyer is how much future success the price already assumes. A company can double its profits and disappoint investors who expected them to triple.</p>
+<h3>“My friend’s fund did much better.”</h3>
+<p>Have a look at what it owns. A global fund, a US fund and a technology fund might all have the same companies at the top of the list. Buying all three can leave you more dependent on last year’s winners than you intended.</p>
+<h3>“Another platform is cheaper.”</h3>
+<p>Suppose you could cut your annual fee from 0.30% to 0.20%. That would save S$15.30 a year on S$15,300, or S$500 on S$500,000. Compare the saving with any charges for selling, transferring and buying again. The answer can change as your savings grow.</p>
+<h3>“I’m just checking.”</h3>
+<p>Checking that the order went through was useful. What decision would tomorrow’s price help you make? If you’ve already decided to leave the dividends invested, the fund can get on with that while you get on with something else.</p></section>
 <section id="next"><div class="chapter">Reviewing your plan</div><h2>What will you do next December?</h2>
-<p>Once the units show up, you’re done for the year. The fund reinvests dividends as it receives them. There’s no need to put in a new order each time one of the companies pays you.</p>
+<p>Start with two figures in your banking app. How much have you contributed this year? How much of it is still in cash? Subtract the first from your annual limit to see how much more you can put in. The second tells you whether you have money waiting to be invested.</p>
 <p>If you automate future purchases, check the first one. A recurring bank transfer can leave you accumulating cash every month unless you also have an instruction to buy the fund.</p>
-<p>Come December, check whether you’ve already contributed, how much is still in cash and what you own. Has anything changed at home? If retirement is closer or a parent now depends on you, you might want a different mix. Otherwise, directing new savings to the part that’s fallen below your chosen share may be enough.</p>
+<p>Then look at what you own across all your accounts. Has anything changed at home? If retirement is closer or a parent now depends on you, you might want a different mix. If your plan still suits you but the percentages have drifted, you can often bring them back in line with your next purchase. For example, if you want 60% in shares and now have 55%, you could direct new savings into shares. That’s called rebalancing.</p>
 <p>Back at the fruit tree, you’d probably check how the season went, what it cost to keep the tree healthy and whether you still wanted next year’s harvest. You wouldn’t need a neighbour to quote you a price for the tree every morning.</p>
 <p>The tax saving gave you a reason to open the account. The reason to keep investing is that one day, when you’d like to do a little less of the work yourself, you’ll own a share of the work going on all around you.</p></section>
 <div class="reference" id="reference"><h2>Calculators and guides</h2><p>Come back to these when a deposit matures, a tax deadline approaches or you’re deciding how much you can set aside.</p><div class="links"><a href="#topups">CPF or SRS?</a><a href="#why">How much is spare?</a><a href="#options">Where to keep cash</a><a href="#cpf">CPF and bonds</a><a href="#income">Retiring before 65</a><a href="#index">Comparing funds</a><a href="#buy">Cash and CPF orders</a></div></div>
@@ -398,12 +461,12 @@ nav a{padding:4px 0}
 <div class="chapter">A &nbsp; CPF or SRS?</div>
 <h2>CPF or SRS for your next contribution?</h2>
 <p>Go back to the moment before you paid S$15,300 into SRS. Would you have saved more tax by putting some of it into the Central Provident Fund (CPF) first?</p>
-<p>If you can set the money aside for retirement, think about how you’d like to get it back.</p>
+<p>In the example below, <strong>the tax saving would be the same</strong>. A dollar of eligible relief reduces taxable income by a dollar through either route. The differences are how much relief you can still claim and how you get the money back.</p>
 <ul><li><strong>If you want a larger monthly income for life</strong>, a <a href="https://www.cpf.gov.sg/member/growing-your-savings/saving-more-with-cpf/top-up-to-enjoy-higher-retirement-payouts">CPF retirement top-up</a> can help. The money is committed to retirement payouts. You can’t take it back at 55 to renovate your flat. The <a href="https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/what-is-taxable-what-is-not/employment-income/retirement-benefits/">payouts are tax-free</a> in Singapore.</li><li><strong>If you’d like to choose your investments and spread out withdrawals</strong>, the Supplementary Retirement Scheme (SRS) lets you do both. You generally have ten years from your first <a href="https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/special-tax-schemes/tax-on-srs-withdrawals">qualifying retirement withdrawal</a>. Half of each qualifying withdrawal counts as taxable income, so your tax rate in retirement matters. Early withdrawals usually attract tax on the full amount plus a 5% penalty.</li></ul>
 <h3>What’s the problem with “maxing out” CPF?</h3>
 <p>Having more in CPF is good news for your retirement. The catch is that <strong>you can run out of space for a cash top-up that would have cut your tax bill</strong>. That’s worth knowing before you move money between CPF accounts.</p>
-<p>Say you’re 45 with S$218,400 in your CPF Special Account (SA). You haven’t invested any of it. Before 55, you can top up your SA to the current <a href="https://www.cpf.gov.sg/member/infohub/educational-resources/what-is-the-cpf-retirement-sum">Full Retirement Sum</a>. In 2026 that’s S$220,400. That leaves <strong>S$2,000</strong>.</p>
-<p>A cash top-up and a transfer from your Ordinary Account use up the same S$2,000. <strong>Only the cash top-up can qualify for tax relief.</strong> It reduces the income you pay tax on. Suppose those dollars would be taxed at <a href="https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-residency-and-tax-rates/individual-income-tax-rates">11.5%</a>.</p>
+<p>Before 55, your CPF Special Account (SA) holds retirement savings. Your Ordinary Account (OA) can also pay for housing. Say you’re 45 with S$218,400 in the SA. You haven’t invested any of it. You can top up your SA to the current <a href="https://www.cpf.gov.sg/member/infohub/educational-resources/what-is-the-cpf-retirement-sum">Full Retirement Sum</a>. In 2026 that’s S$220,400. That leaves <strong>S$2,000</strong>.</p>
+<p>A cash top-up and a transfer from your Ordinary Account use up the same S$2,000. <strong>Only the cash top-up can qualify for tax relief.</strong> It reduces the income you pay tax on. Suppose your taxable income after existing reliefs is S$100,000. Your last S$2,000 would be taxed at <a href="https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-residency-and-tax-rates/individual-income-tax-rates">11.5%</a>.</p>
 <dl class="budget choices">
 <div><dt>Pay S$2,000 from the bank</dt><dd>S$230 saved</dd></div>
 <div><dt>Move S$2,000 from the Ordinary Account</dt><dd>S$0 saved</dd></div>
@@ -412,7 +475,7 @@ nav a{padding:4px 0}
 <p><strong><a href="https://www.cpf.gov.sg/member/infohub/educational-resources/simple-steps-to-make-a-cpf-transfer-from-your-oa-to-sa">Transfer from the Ordinary Account</a></strong> and you keep the cash in your bank. The S$2,000 now earns the <a href="https://www.cpf.gov.sg/member/infohub/news/news-releases/government-extends-4-per-cent-interest-rate-floor-on-special-medisave-and-retirement-account-monies-until-31-december-2027">higher Special Account rate</a>. The transfer is permanent. You can’t use that money for housing, and there’s no space left for a cash top-up.</p>
 <p>You could reach the limit just by working and earning interest. Waiting for next year doesn’t guarantee another chance. The limit rises to <a href="https://www.cpf.gov.sg/member/infohub/educational-resources/what-is-the-cpf-retirement-sum">S$228,200 in 2027</a>, but your savings may already have grown past it. There’s no penalty for that. Your savings keep earning interest and <a href="https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-reliefs-rebates-and-deductions/tax-reliefs/central-provident-fund%28cpf%29-relief-for-employees">relief on compulsory employee contributions</a> follows separate rules.</p>
 <h3>What about the other S$13,300?</h3>
-<p>You can still use SRS if you have room under its annual limit and the S$80,000 cap on personal tax reliefs. Suppose your <strong>chargeable income</strong> is S$100,000. That’s your income after existing deductions and reliefs, before these new payments.</p>
+<p>You can still use SRS if you have room under its annual limit and the S$80,000 cap on personal tax reliefs. The S$100,000 we started with is called your <strong>chargeable income</strong>. The full S$15,300 deduction would leave S$84,700, so every dollar of it falls in the 11.5% tax bracket.</p>
 <p>Put S$2,000 into CPF in cash and S$13,300 into SRS. If both qualify, SRS saves you another <strong>S$1,529.50</strong>, bringing the total to <strong>S$1,759.50</strong>. Putting all S$15,300 into SRS would save the same tax this year. When you draw the money out, CPF payouts are tax-free and part of your SRS withdrawal may be taxed.</p>
 <p>If you’ve already used S$79,000 of personal reliefs, only S$1,000 more counts. At 11.5% that saves <strong>S$115</strong>. Once you reach S$80,000, neither payment reduces your tax further.</p>
 <details class="aside" id="limits"><summary><span>How much can I still put in this year?<small>Where to check CPF and SRS limits, including after 55</small></span></summary><div class="extra">
@@ -463,10 +526,7 @@ nav a{padding:4px 0}
 <section id="why">
 <div class="chapter">B &nbsp; How much is spare?</div>
 <h2>How much of S$200,000 can you leave alone?</h2>
-<p>Your fixed deposit matures on Monday. The bank offers another six months. You’ve renewed it three times already, mostly because you haven’t decided what else to do with the money.</p>
-<p>Say you have <strong>S$200,000</strong> in savings accounts and fixed deposits, in addition to your Central Provident Fund (CPF) savings. How much of it could you leave alone for ten years?</p>
-<p>Start with the money you already have plans for. If the household spends S$3,000 a month on essentials, here’s one way to divide it up.</p>
-<dl class="budget">
+<p>Use the bank balance you have today, excluding CPF and SRS. Here’s how the household in <a href="#plan">Part 5</a> worked out how much to keep available on S$3,000 a month of essential spending.</p><dl class="budget">
 <div><dt>Six months without a paycheque</dt><dd>S$18,000</dd></div>
 <div><dt>Next year’s renovation</dt><dd>S$20,000</dd></div>
 <div><dt>The option to take four months off work</dt><dd>S$12,000</dd></div>
@@ -487,12 +547,12 @@ nav a{padding:4px 0}
 <p id="loss" class="caption">If you invested all of it and the price fell 30%, you’d have S$105,000 left in that investment.</p>
 </div>
 
-<p>Back to the example. If you put all S$150,000 in shares, a 30% fall would cost you <strong>S$45,000</strong>. Put half in shares and leave half in a deposit, and the same fall costs you <strong>S$22,500</strong>. Would either loss change your plans?</p>
+<p>If you might need part of this sum sooner, move it into “Other plans” and run the figures again. You can keep that part accessible while investing the rest for longer.</p>
 </section>
 <section id="options">
 <div class="chapter">C &nbsp; Where to keep cash</div>
 <h2>Where should you keep money you’ll need soon?</h2>
-<p>Of the S$50,000 set aside earlier, some needs to be available tonight. The rest may sit untouched for months. You can earn a little more by treating the two amounts differently.</p>
+<p>Of the <a href="#why">S$50,000 set aside for bills, time off and emergencies</a>, some needs to be available tonight. The rest may sit untouched for months. You can earn a little more by treating the two amounts differently.</p>
 <p><strong>For a surprise bill.</strong> Keep enough in a savings account for expenses that can’t wait. The <a href="https://www.maribank.sg/fees-rates">Mari Savings Account</a> pays a base rate of 0.88% a year on Singapore dollars. If your bank offers bonuses, work out what you earn with your usual salary and card spending.</p>
 <p><strong>For the renovation.</strong> A <a href="https://www.moneysense.gov.sg/understanding-bank-accounts/">fixed deposit</a> pays an agreed rate if you leave it until the end of the term. If the contractor wants S$5,000 in June and S$15,000 in September, two deposits that mature just before those dates let you avoid breaking one large deposit early.</p>
 <p>You can also lend to the Singapore Government. A <a href="https://www.mas.gov.sg/bonds-and-bills/singapore-government-t-bills-information-for-individuals">Treasury bill</a> pays out on a fixed date. With <a href="https://www.mas.gov.sg/contact-us/faqs/singapore-savings-bonds-faqs">Singapore Savings Bonds</a>, you can ask for your money back each month. Both suit expenses you can plan for.</p>
@@ -529,7 +589,7 @@ nav a{padding:4px 0}
 <p>That distinction matters when you read advice about a “60/40 portfolio”. It means putting 60% of your long-term savings in shares and 40% in bonds. In Singapore, you might already have much of the steadier part in CPF.</p>
 <p>So which CPF savings count? Start with what you expect to <a href="https://www.cpf.gov.sg/service/article/how-much-cpf-savings-can-i-withdraw-from-age-55-to-64">be able to use for retirement</a>. Leave out <a href="https://www.cpf.gov.sg/member/home-ownership/using-your-cpf-to-buy-a-home/retain-20000-in-your-oa-if-you-are-taking-a-housing-loan">Ordinary Account (OA) savings you’ll spend on housing</a> and <a href="https://www.cpf.gov.sg/service/article/what-is-medisave">MediSave</a>, which pays for healthcare. If you used CPF to buy shares, count those as shares.</p>
 <h3>How two people can both say “I’m 60/40”</h3>
-<p>Take the S$150,000 left in our <a href="#why">household example</a>. Suppose you also have S$50,000 in CPF set aside for retirement. That gives you S$200,000 for the long term.</p>
+<p>Consider a household with <strong>S$150,000 of long-term savings outside CPF</strong> and S$50,000 in CPF earmarked for retirement. That gives them S$200,000 for the long term. To isolate the effect of CPF, assume they have no SRS account and have already set aside emergency cash.</p>
 <figure id="compare">
 <div class="figure-title">How much stays within reach?</div>
 <p class="caption">Try counting CPF in the 60/40 split, then leave it out. Watch the amount in cash or bonds.</p>
@@ -546,7 +606,7 @@ nav a{padding:4px 0}
 </div>
 <div class="result" id="mix">You hold <strong>60% in shares overall</strong>. That works out to <strong>80% of your money outside CPF</strong>. If shares halve and everything else stays flat, S$200,000 falls to S$140,000.</div>
 </div>
-<figcaption>The S$50,000 in the bank for emergencies, renovations and time off stays separate in both cases.</figcaption>
+<figcaption>In both cases, the emergency reserve stays outside this calculation.</figcaption>
 </figure>
 
 <p>Count CPF and you put S$120,000 in shares. Leave it out and you put S$90,000 in shares. Leaving CPF out gives you <strong>S$30,000 more to spend without selling shares</strong>.</p>
@@ -558,7 +618,7 @@ nav a{padding:4px 0}
 <div class="chapter">E &nbsp; Retiring before 65</div>
 <h2>What if you stop work at 60?</h2>
 <p>CPF LIFE turns retirement savings into a monthly income for life. If you stop work at 60 and start those payments at 65, your savings have two jobs. They have to pay all the bills for five years, then part of the bills for the rest of your life.</p>
-<p>Take a man turning 55 in 2026 with S$220,400 in his Retirement Account. On the CPF LIFE Standard Plan, <a href="https://www.cpf.gov.sg/service/article/how-much-cpf-payouts-can-i-get-every-month">CPF Board estimates</a> he could receive about S$1,780 a month from 65.</p>
+<p>Take a man turning 55 in 2026 with S$220,400 in his CPF Retirement Account, the Full Retirement Sum for that year. On the CPF LIFE Standard Plan, <a href="https://www.cpf.gov.sg/service/article/how-much-cpf-payouts-can-i-get-every-month">CPF Board estimates</a> he could receive about S$1,780 a month from 65.</p>
 <ul><li><strong>From 60 to 65.</strong> He spends S$3,000 a month. With no other income, five years cost <strong>S$180,000</strong> before allowing for inflation or investment returns.</li><li><strong>From 65 onwards.</strong> If he starts receiving S$1,780 a month at 65, the amount he needs from his own savings drops to <strong>S$1,220 a month</strong>, or S$14,640 in the first year.</li></ul>
 <p>Waiting until 70 could lift his payout to about S$2,380 a month. He’d have to find another five years of living expenses in the meantime.</p>
 <p>Look up your own estimate in the <a href="https://www.cpf.gov.sg/retirementplanner">Retirement Payout Planner</a>. If the payout is in future dollars, use what you expect to spend at that age too.</p>
@@ -586,24 +646,25 @@ nav a{padding:4px 0}
 <li><strong><a href="https://www.vanguard.co.uk/uk-fund-directory/product/etf/equity/9679/ftse-all-world-ucits">FTSE All-World</a></strong> and the <strong><a href="https://www.msci.com/indexes/index/892400/msci-acwi-index">MSCI All Country World Index</a></strong> cover both groups. India and China are in.</li>
 </ul>
 <p>And the <strong><a href="https://www.spglobal.com/spdji/en/indices/equity/sp-500/">S&amp;P 500</a></strong> you keep hearing about? That index follows 500 leading US companies. Most are already in a global fund. If you buy both, you’re putting more of your money into those same companies.</p>
-<h3>Why follow an index?</h3>
-<p>You could pay someone to pick the companies they think will do best. The trick is knowing which manager to hire. Over the 15 years to June 2026, <a href="https://www.spglobal.com/spdji/en/documents/spiva/spiva-us-mid-year-2026.pdf#page=11">about nine in ten funds</a> whose managers picked large US companies did worse than the S&amp;P 500.</p>
-<p>With an index fund, you know which list it follows and how much you’ll pay. A fee of 0.10% costs you about S$10 a year on S$10,000. A platform fee of 0.30% adds S$30 a year. Multiply both by ten when you have S$100,000 invested.</p>
-<h3>How do I buy one?</h3>
-<p>You’ll see two ways to buy in the examples below. An <strong>exchange-traded fund (ETF)</strong> trades like a share. You can set the most you’ll pay per unit. With a <strong>unit trust</strong>, you usually say how many dollars you want to invest and find out the price later.</p>
-<p>Either way, check what the fund owns. Even if you pay in Singapore dollars (SGD), the fund may own US shares. If a share gains 10% in US dollars but the US dollar falls 10% against the Singapore dollar, S$100 becomes S$99 before fees.</p>
-<p>If fees cut a steady annual return from 7% to 6%, S$10,000 grows to S$57,435 over thirty years instead of S$76,123. Try both figures in the <a href="#compound">calculator</a>. A manager has to earn back that difference before you come out ahead.</p>
-<details class="aside"><summary>What happens when a company leaves the index?</summary><div class="extra"><p>Many indices give larger companies a bigger share. When a company loses value, it takes up less of the fund. If it falls 90% before it drops out, you still suffer that loss. Conversely, an initially tiny holding can grow into a major one without you having to spot it in advance.</p></div></details></section>
+<h3>How do I recognise the fund on screen?</h3>
+<p>First look for the index name. Then check how the fund trades and what it does with dividends. You can track a similar group of companies through different types of funds.</p>
+<p><strong>With SRS or CPF.</strong> The Amundi fund in the walkthrough is a unit trust. You enter an amount in dollars. The fund calculates the unit price later. Its name includes “MSCI World”, so you know the fund covers developed markets.</p>
+<p><strong>With cash.</strong> An exchange-traded fund (ETF) trades on an exchange like a share. You can set a maximum price per unit. The short code you type into a broker’s search box is called a ticker. VWRA is the US-dollar ticker in London for the accumulating Vanguard FTSE All-World ETF. <a href="https://www.ishares.com/uk/individual/en/products/251850/ishares-msci-acwi-ucits-etf?siteEntryPassthrough=true">ISAC</a> is another example, the London US-dollar ticker for the accumulating iShares MSCI ACWI ETF. Both include emerging markets.</p>
+<p><strong>Accumulating</strong> means the fund reinvests dividends. A distributing fund pays them to you. Both can follow the very same index.</p>
+<h3>Does buying in Singapore dollars remove currency risk?</h3>
+<p>A fund priced in Singapore dollars can still own US shares. If those shares rise 10% in US dollars while the US dollar falls 10% against the Singapore dollar, S$100 becomes S$99 before costs. Multiply 100 by 1.10 and then by 0.90. The <a href="#market-chart">historical comparison</a> already includes currency movements.</p>
+<h3>Which costs should I add up?</h3>
+<p>Look for the fund’s annual expenses, the platform fee if any, and what it costs to buy or sell. A currency conversion or a fixed trading charge matters more on a small order. An annual percentage fee matters more as your balance grows. If you’re comparing published fund returns, check which costs have already been deducted.</p></section>
 <section id="buy">
 <div class="chapter">G &nbsp; Cash and CPF orders</div>
-<h2>Investing outside SRS</h2>
+<h2>How to buy with CPF or cash, or add emerging markets</h2>
 <p>If you’re paying with <a href="#srs">SRS savings, start here</a>. For money in your CPF Ordinary Account or a regular bank account, the steps are different. The last example shows how to add emerging markets to an MSCI World fund in CPF or SRS.</p>
 <p>All these examples use funds that reinvest dividends. Look for “accumulating” or “Acc” in the name.</p>
 <details id="oa"><summary><span>CPF Ordinary Account through POEMS<small>Amundi MSCI World, S$100 minimum</small></span></summary><div class="steps"><p>Money left in the Ordinary Account earns <a href="https://www.cpf.gov.sg/member/infohub/news/news-releases/government-extends-4-per-cent-interest-rate-floor-on-special-medisave-and-retirement-account-monies-until-31-december-2027">2.5% a year in October–December 2026</a> before extra interest. On S$10,000 that’s S$250 over a full year at the same rate. An investment has to earn more than that after fees to leave you better off.</p><p>POEMS is the platform you use to place the order. The fund in this example is <a href="https://www.poems.com.sg/fund-finder/amundi-index-msci-world-a12s-c-sgd-565001/">Amundi Index MSCI World A12S (C) SGD</a> (565001). It covers developed markets and <a href="https://www.amundi.com.sg/dl/doc/monthly-factsheet/LU2420245917/ENG/SGP/RETAIL/AMUNDI#page=3">costs 0.10% a year</a>, about S$10 per S$10,000.</p><ol><li><strong>Check how much you can invest.</strong> In my cpf, go to My dashboards → Investment. The <a href="https://www.cpf.gov.sg/member/growing-your-savings/earning-higher-returns/investing-your-cpf-savings">CPF Investment Scheme</a> is open to members aged 18 or older who are not undischarged bankrupts. Leave at least S$20,000 in the Ordinary Account and keep enough for housing. First-time investors must complete the Self-Awareness Questionnaire.</li><li><strong>Open a CPF Investment Account</strong> with DBS/POSB, OCBC or UOB if you don’t already have one. Open an individual POEMS account and complete any <a href="https://www.poems.com.sg/faq/general/online-forms/customer-account-review-car-customer-knowledge-assessment-cka-form/">knowledge assessment</a> requested.</li><li><strong>Link the bank account.</strong> In <a href="https://www.poems.com.sg/faq/trading/cpf/how-can-i-trade-using-my-cpf/">POEMS 2.0</a>, go to My Settings → My Account → Bank A/C Information. Enter your CPF Investment Account details. In POEMS 3, start at Me → Bank A/C Information. Wait for the link to appear.</li><li><strong>Place the order.</strong> On desktop, go to Trade → Unit Trust. Search for 565001 and choose Buy. Check the fund name, including A12S and SGD. Select <strong>CPFOA-IA</strong> to pay from your Ordinary Account. Enter at least S$100, review the fund documents and confirm the payment source before submitting.</li><li><strong>Check both accounts.</strong> Your bank deducts the money and POEMS records the units you bought. You’ll learn the price after you place the order.</li></ol><p class="cost"><strong>Bank charges.</strong> <a href="https://www.poems.com.sg/unit-trusts/faq/">POEMS DIY</a> charges no online sales or platform fee for these unit trusts. <a href="https://www.cpf.gov.sg/service/sfc/servlet.shepherd/document/download/069IW00000KStcLYAT#page=2">CPF agent bank charges</a> can still apply. A S$2.50 charge takes 2.5% of a S$100 order versus 0.25% of S$1,000, before GST. Check quarterly fees too.</p>
 <h3 class="year-check">Have I already topped up CPF or bought the fund?</h3>
 <p><strong>For tax relief</strong>, check the cash you paid into your Special or Retirement Account. In my cpf, open Retirement Dashboard → <a href="https://www.cpf.gov.sg/service/article/where-can-i-find-records-of-past-top-ups-made-by-me">Topping-Up History</a> → Given to. Select this year and look for payments to yourself. Check <a href="https://www.cpf.gov.sg/service/article/how-can-i-check-the-status-of-my-cash-top-up-and-or-cpf-transfer-application">Activities</a> for pending applications. The <a href="https://www.cpf.gov.sg/member/tools-and-services/forms-e-applications/top-up-to-special-or-retirement-account">top-up form</a> shows <a href="https://www.cpf.gov.sg/service/article/how-much-tax-relief-can-i-enjoy-when-i-make-cash-top-ups">estimated relief</a>. CPF must receive your application and payment by <a href="https://www.cpf.gov.sg/service/article/when-should-i-submit-my-top-up-application-if-i-want-to-be-eligible-for-tax-relief-in-the-next-assessment-year">31 December</a>.</p>
 <p><strong>For a fund purchase</strong>, go to <a href="https://www.poems.com.sg/release-notes/poems-online-services-quick-reference-guide/">POEMS 2.0 → Acct Mgmt → e-Statements</a>. Match the purchase to a debit in your CPF Investment Account. Check pending orders too. Investing Ordinary Account savings is separate from a cash top-up.</p>
-</div></details><details id="cash"><summary><span>Cash through Interactive Brokers (IBKR)<small>Vanguard FTSE All-World (VWRA) in US dollars</small></span></summary><div class="steps"><p>With cash, you can buy developed and emerging markets in one order. The example here is the <a href="https://www.vanguard.co.uk/uk-fund-directory/product/etf/equity/9679/ftse-all-world-ucits">Vanguard FTSE All-World exchange-traded fund</a>, which reinvests dividends.</p><p><strong>VWRA</strong> is the trading code for the US dollar version on the London Stock Exchange. The longer code, <strong>IE00BK5BQT80</strong>, identifies the fund. Check both because the same fund can trade in several currencies.</p><p><strong>Annual cost.</strong> The fund charges 0.14% a year, about S$14 on S$10,000. That comes out of the fund. You also pay your broker to place the order and may pay to change currency.</p><ol><li><strong>Set up a cash account.</strong> In Client Portal, go to Settings → Trading → <a href="https://www.ibkrguides.com/clientportal/tradingpermissions.htm">Trading Permissions</a>. Request UK stocks for London-listed ETFs and complete any eligibility checks. Avoid borrowing to invest.</li><li><strong>Deposit SGD.</strong> Go to Transfer &amp; Pay → Transfer Funds → <a href="https://ibkrguides.com/clientportal/transferandpay/enterdeposits.htm">Make a Deposit</a>. Choose SGD and note the payment reference. You still need to send the money from your own bank with that reference. Wait until the cash is available.</li><li><strong>Check the listing.</strong> Go to Trade → <a href="https://www.ibkrguides.com/clientportal/trade/trade-button.htm">Order Ticket</a>. Search for IE00BK5BQT80. Check the Vanguard fund name, <strong>VWRA</strong>, London Stock Exchange (LSEETF) and US dollars (USD). Check the currency before entering your price.</li><li><strong>Check currency costs.</strong> If automatic conversion is available, <a href="https://www.interactivebrokers.com.sg/en/pricing/commissions-spot-currencies.php">IBKR</a> typically adjusts the exchange rate by 0.03%. If you change the money yourself through IBKR, the usual minimum charge is US$2. Leave enough cash for fees.</li><li><strong>Set a price limit.</strong> During London trading hours, select Buy, enter the number of units and choose Limit. Set the most you’ll pay per unit in US dollars. Choose Day so the order expires at the end of trading. Preview the total and fees, then submit. Check whether it went through before trying again.</li></ol><p class="cost"><strong>Small orders.</strong> For whole units in US dollars, <a href="https://www.interactivebrokers.com.sg/en/index.php?f=49637">IBKR’s UK fees</a> start at 0.05%. The minimum is US$1.70 plus third-party charges on the tiered plan, or US$4 on the fixed SmartRouting plan. US$1.70 alone takes 0.85% of US$200 or 0.17% of US$1,000. Check tax, conversion costs and <a href="https://www.interactivebrokers.com.sg/en/trading/recurring-investments.php">recurring purchases</a>.</p></div></details><details id="em"><summary><span>Adding emerging markets<small>Optional second fund for CPF-OA or SRS</small></span></summary><div class="steps"><p>If you prefer two funds, split the same S$15,300 across two orders in place of the single Amundi order in Part 7. Put S$13,770 in <a href="https://www.poems.com.sg/fund-finder/amundi-index-msci-world-a12s-c-sgd-565001/">Amundi MSCI World</a> (565001) and S$1,530 in <a href="https://www.poems.com.sg/fund-finder/amundi-index-msci-emerging-markets-a12s-c-sgd-565003/">Amundi Core MSCI Emerging Markets A12S Acc SGD</a>, code <strong>565003</strong>, with <a href="https://www.amundi.com.sg/dl/doc/monthly-factsheet/LU2420246139/ENG/SGP/RETAIL/AMUNDI?inline=#page=3">annual fund costs of 0.20%</a>. Use the same funding source for both orders. Each fund requires at least S$100 per purchase.</p><p>That makes a 90/10 split costing about <strong>0.11% a year</strong> before bank charges. You can buy just one fund at a time. For instance, if emerging markets fall below your chosen 10%, put your next contribution there.</p></div></details>
+</div></details><details id="cash"><summary><span>Cash through Interactive Brokers (IBKR)<small>Vanguard FTSE All-World (VWRA) in US dollars</small></span></summary><div class="steps"><p>Interactive Brokers (IBKR) is a broker, the company that places your order on the stock exchange. With cash, you can buy developed and emerging markets in one order. The example here is the <a href="https://www.vanguard.co.uk/uk-fund-directory/product/etf/equity/9679/ftse-all-world-ucits">Vanguard FTSE All-World exchange-traded fund</a>, which reinvests dividends.</p><p><strong>VWRA</strong> is the trading code for the US dollar version on the London Stock Exchange. The longer code, <strong>IE00BK5BQT80</strong>, identifies the fund. Check both because the same fund can trade in several currencies.</p><p><strong>Annual cost.</strong> The fund charges 0.14% a year, about S$14 on S$10,000. That comes out of the fund. You also pay your broker to place the order and may pay to change currency.</p><ol><li><strong>Set up a cash account.</strong> In Client Portal, go to Settings → Trading → <a href="https://www.ibkrguides.com/clientportal/tradingpermissions.htm">Trading Permissions</a>. Request UK stocks for London-listed ETFs and complete any eligibility checks. Avoid borrowing to invest.</li><li><strong>Deposit SGD.</strong> Go to Transfer &amp; Pay → Transfer Funds → <a href="https://ibkrguides.com/clientportal/transferandpay/enterdeposits.htm">Make a Deposit</a>. Choose SGD and note the payment reference. You still need to send the money from your own bank with that reference. Wait until the cash is available.</li><li><strong>Check the listing.</strong> Go to Trade → <a href="https://www.ibkrguides.com/clientportal/trade/trade-button.htm">Order Ticket</a>. Search for IE00BK5BQT80. Check the Vanguard fund name, <strong>VWRA</strong>, London Stock Exchange (LSEETF) and US dollars (USD). Check the currency before entering your price.</li><li><strong>Check currency costs.</strong> If automatic conversion is available, <a href="https://www.interactivebrokers.com.sg/en/pricing/commissions-spot-currencies.php">IBKR</a> typically adjusts the exchange rate by 0.03%. If you change the money yourself through IBKR, the usual minimum charge is US$2. Leave enough cash for fees.</li><li><strong>Set a price limit.</strong> During London trading hours, select Buy, enter the number of units and choose Limit. Set the most you’ll pay per unit in US dollars. Choose Day so the order expires at the end of trading. Preview the total and fees, then submit. Check whether it went through before trying again.</li></ol><p class="cost"><strong>Small orders.</strong> For whole units in US dollars, <a href="https://www.interactivebrokers.com.sg/en/index.php?f=49637">IBKR’s UK fees</a> start at 0.05%. The minimum is US$1.70 plus third-party charges on the tiered plan, or US$4 on the fixed SmartRouting plan. US$1.70 alone takes 0.85% of US$200 or 0.17% of US$1,000. Check tax, conversion costs and <a href="https://www.interactivebrokers.com.sg/en/trading/recurring-investments.php">recurring purchases</a>.</p></div></details><details id="em"><summary><span>Adding emerging markets<small>Optional second fund for CPF-OA or SRS</small></span></summary><div class="steps"><p>If you prefer two funds, split the same S$15,300 across two orders in place of the single Amundi order in Part 6. Put S$13,770 in <a href="https://www.poems.com.sg/fund-finder/amundi-index-msci-world-a12s-c-sgd-565001/">Amundi MSCI World</a> (565001) and S$1,530 in <a href="https://www.poems.com.sg/fund-finder/amundi-index-msci-emerging-markets-a12s-c-sgd-565003/">Amundi Core MSCI Emerging Markets A12S Acc SGD</a>, code <strong>565003</strong>, with <a href="https://www.amundi.com.sg/dl/doc/monthly-factsheet/LU2420246139/ENG/SGP/RETAIL/AMUNDI?inline=#page=3">annual fund costs of 0.20%</a>. Use the same funding source for both orders. Each fund requires at least S$100 per purchase.</p><p>That puts 90% in developed markets and 10% in emerging markets. The two funds together cost about <strong>0.11% a year</strong> before bank charges. You can buy just one fund at a time. For instance, if emerging markets fall below your chosen 10%, put your next contribution there.</p></div></details>
 
 <p class="closing"><a href="#first-order">Back to the first SRS purchase ↑</a></p>
 </section>
@@ -719,17 +780,92 @@ function grow(){
 growthFields.forEach(e=>e.addEventListener('input',grow));
 byId('reset-growth').onclick=()=>{growthFields.forEach(e=>e.value=e.defaultValue);grow()};
 grow();
-const performanceSGD=[9.4,26.93,9.32,4.53,9.84,14.68,-7.61,24.89,14.27,20.91,-18.78,20.19,21.51,15.32];
-function yearRead(){
- const year=byId('year-pick').valueAsNumber,idx=year-2012,rate=performanceSGD[idx];
- const opening=performanceSGD.slice(0,idx).reduce((v,r)=>v*(1+r/100),15300),close=opening*(1+rate/100);
- const x=42+(idx+1)*21.5;
- byId('year-mark').setAttribute('d','M'+x+' 7 V211');
- byId('year-dot').setAttribute('cx',x);
- byId('year-dot').setAttribute('cy',150-close*0.002);
- byId('year-read').textContent=year+' · '+(rate<0?'Down ':'Up ')+Math.abs(rate).toFixed(2)+'% from '+cash(opening)+' to '+cash(close)+'.';
+
+// December, Singapore CPI, then net total returns in SGD (%) for Singapore, ACWI and World.
+// The first December supplies the starting price level only.
+const markets=[[2011,80.663,0,0,0],[2012,84.151,23.37,9.4,9.11],[2013,85.417,5.12,26.93,30.94],[2014,85.363,8.13,9.32,10.13],[2015,84.814,-11.9,4.53,6.13],[2016,84.954,3.28,9.84,9.48],[2017,85.274,25.4,14.68,13.22],[2018,85.67,-7.61,-7.61,-6.89],[2019,86.325,13.45,24.89,25.95],[2020,86.358,-9.05,14.27,13.92],[2021,89.781,7.78,20.91,24.26],[2022,95.591,-11.45,-18.78,-18.56],[2023,99.177,3.54,20.19,21.75],[2024,100.661,36.77,21.51,22.73],[2025,101.854,24.77,15.32,14.15]];
+function holding(first,last){
+ const period=markets.slice(first-2011,last-2011+1);
+ let totals=[15300,15300,15300];
+ return period.map(([year,cpi,...rates],i)=>{
+  if(i)totals=totals.map((v,k)=>v*(1+rates[k]/100));
+  return {year,cpi,rates,nominal:totals,real:totals.map(v=>v*period[0][1]/cpi)};
+ });
 }
-byId('year-pick').oninput=yearRead;yearRead();
+function yearly(value,n){
+ const r=100*(Math.pow(value/15300,1/n)-1);
+ return (r<0?'−':'')+Math.abs(r).toFixed(2)+'%';
+}
+function plotBalances(rows,mode){
+ const chosen=rows.map(r=>r[mode].slice(0,2)),numbers=chosen.flat();
+ const low=Math.min(...numbers),high=Math.max(...numbers);
+ const step=(high-low)>37000?15000:(high-low)>20000?10000:(high-low)>8500?5000:(high-low)>4000?2000:1000;
+ const floor=Math.max(0,Math.floor((low-100)/step)*step),ceil=Math.ceil((high+150)/step)*step;
+ const x=i=>+(47+306*i/(rows.length-1)).toFixed(2),y=v=>+(174-156*(v-floor)/(ceil-floor)).toFixed(2);
+ const point=(v,i)=>x(i)+','+y(v);
+ let svg='';
+ for(let n=floor;n<=ceil;n+=step){
+  svg+='<text x="39" y="'+(y(n)+4)+'" text-anchor="end">'+(n?'$'+(n/1000)+'k':'$0')+'</text><path d="M44 '+y(n)+'H358" stroke="#c6d2cb"/>';
+ }
+ svg+='<path d="M44 '+y(15300)+'H358" stroke="#687a72" stroke-width="1.25" stroke-dasharray="4 4"/>';
+ const labels=Math.min(4,rows.length-1);
+ for(let i=0;i<=labels;i++){
+  const ix=Math.round(i*(rows.length-1)/labels);
+  svg+='<text x="'+x(ix)+'" y="198" text-anchor="middle">'+rows[ix].year+'</text>';
+ }
+ ['#a13e20','#006656'].forEach((color,k)=>{
+  svg+='<polyline points="'+chosen.map((v,i)=>point(v[k],i)).join(' ')+'" fill="none" stroke="'+color+'" stroke-width="2.4" stroke-linejoin="round"/>';
+  svg+=chosen.map((v,i)=>k===0?'<circle cx="'+x(i)+'" cy="'+y(v[k])+'" r="3.3" fill="'+color+'"/>':'<rect x="'+(x(i)-2.7)+'" y="'+(y(v[k])-2.7)+'" width="5.4" height="5.4" fill="'+color+'"/>').join('');
+ });
+ return svg;
+}
+const from=byId('hist-from'),to=byId('hist-to'),infl=byId('hist-real');
+const examples=[...document.querySelectorAll('.hist-presets button')];
+function changePeriod(touched){
+ if(+from.value>=+to.value){
+  if(touched===to)from.value=+to.value-1;
+  else to.value=+from.value+1;
+ }
+ const a=+from.value,b=+to.value,n=b-a,rows=holding(a,b),end=rows[rows.length-1];
+ const mode=infl.checked?'real':'nominal',money=infl.checked?'buying power':'balance';
+ const units=infl.checked?'in December '+a+' dollars':'in Singapore dollars';
+ byId('date-from').textContent='Dec '+a;
+ byId('date-to').textContent='Dec '+b;
+ examples.forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.span===a+','+b)));
+ byId('hist-note').textContent='Dec '+a+' to Dec '+b+' · '+(infl.checked?'Buying power '+units:'Balances '+units);
+ byId('hist-svg').innerHTML=plotBalances(rows,mode);
+ byId('hist-svg').setAttribute('aria-label','Year-end '+money+' from December '+a+' to December '+b+' '+units+'. Both start at S$15,300. Singapore finishes at '+cash(end[mode][0])+', global at '+cash(end[mode][1])+'.');
+ function row(label,arr,active,fmt){
+  return '<tr'+(active?' class="focus-row"':'')+'><th scope="row">'+label+'</th>'+arr.slice(0,2).map(v=>'<td>'+fmt(v)+'</td>').join('')+'</tr>';
+ }
+ byId('hist-table').innerHTML='<thead><tr><th>After '+n+(n===1?' year':' years')+'</th><th scope="col">Singapore</th><th scope="col">Global</th></tr></thead><tbody>'+
+ row('Balance',end.nominal,!infl.checked,cash)+row('Per year',end.nominal,false,v=>yearly(v,n))+
+ row('Buying power in '+a+' dollars',end.real,infl.checked,cash)+row('Per year after inflation',end.real,false,v=>yearly(v,n))+'</tbody>';
+ function recovery(k,name){
+  const dip=rows.findIndex(t=>t[mode][k]<15300);
+  if(dip===-1)return name+' finished every year at or above the starting sum.';
+  const back=rows.slice(dip+1).find(t=>t[mode][k]>=15300);
+  return name+' first ended a year below the starting sum in '+rows[dip].year+(back?' and first ended a year back above it in '+back.year+'.':' and was still below it at the end of '+b+'.');
+ }
+ const under=k=>rows.slice(1).findIndex(t=>t[mode][k]<15300);
+ const crossed=k=>rows.slice(2+under(k)).find(t=>t[mode][k]>=15300)?.year;
+ let note;
+ if(under(0)===under(1)&&crossed(0)===crossed(1)){
+  if(under(0)<0)note='Both investments ended every year at or above S$15,300.';
+  else note='Both investments first ended a year below S$15,300 in '+rows[1+under(0)].year+'. '+(crossed(0)?'The first December back above that level was '+crossed(0)+' for both.':'Neither had recovered by the end of '+b+'.');
+ }else note=recovery(0,'Singapore')+' '+recovery(1,'The global index');
+ if(n===1&&Math.abs(end.nominal[0]-end.nominal[1])<0.01)note+=' Both lines overlap because the returns were identical to two decimal places.';
+ byId('hist-read').textContent=note;
+ byId('annual-caption').textContent='Balances '+units+'. Percentages below each balance are that calendar year’s return '+(infl.checked?'after':'before')+' inflation. CPI measures the cost of a typical basket of goods and services in Singapore.';
+ byId('year-log').innerHTML='<thead><tr><th>Dec</th><th>Singapore</th><th>Global</th><th>CPI</th></tr></thead><tbody class="hist-years">'+rows.map((r,i)=>'<tr><th scope="row">'+r.year+'</th>'+r[mode].slice(0,2).map((v,k)=>'<td>'+cash(v)+(i?'<small>'+yearly(v*15300/rows[i-1][mode][k],1)+'</small>':'')+'</td>').join('')+'<td>'+r.cpi.toFixed(3)+'</td></tr>').join('')+'</tbody>';
+ byId('world-result').textContent='For the same dates (Dec '+a+' to Dec '+b+'), the developed-market index behind the SRS example would have turned S$15,300 into '+cash(end.nominal[2])+', worth '+cash(end.real[2])+' in '+a+' dollars. This uses MSCI World index returns before costs. The actual fund has a shorter history.';
+}
+from.oninput=()=>changePeriod(from);
+to.oninput=()=>changePeriod(to);
+infl.onchange=()=>changePeriod(infl);
+examples.forEach(el=>el.onclick=()=>{[from.value,to.value]=el.dataset.span.split(',');changePeriod()});
+changePeriod();
+
 const decline=byId('decline');
 function showLoss(){
  const pct=decline.valueAsNumber;
