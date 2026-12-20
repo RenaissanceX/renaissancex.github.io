@@ -192,8 +192,11 @@ nav a{padding:4px 0}
 .hist-dates label{display:grid;grid-template-columns:auto auto;align-items:center;gap:3px;justify-content:space-between;font:500 15px/1.5 var(--sans);color:var(--muted)}
 .hist-dates output{font:650 16px/1.5 var(--sans);color:var(--ink);margin:0}
 .hist-dates input{display:block;grid-column:1/-1;min-width:0;height:32px;padding:0;accent-color:var(--teal);cursor:pointer;margin:0}
-.hist-options label{display:flex;align-items:center;gap:8px;font-size:15px;cursor:pointer}
-.hist-options input{width:17px;height:17px;padding:0;margin:0;accent-color:var(--teal)}
+.scrub{flex-direction:row;justify-content:flex-start}
+.scrub input[type=range]{padding:0;width:auto;min-width:80px}
+@media(max-width:490px){#allocation .scrub input[type=range]{flex-basis:100%;width:100%}}
+.hist-options label{display:flex;flex-direction:row;justify-content:flex-start;min-height:36px;align-items:center;gap:8px;font-size:15px;cursor:pointer}
+.hist-options input{flex-shrink:0;width:17px;height:17px;padding:0;margin:0;accent-color:var(--teal)}
 .hist-note{margin:17px 0 8px;padding-top:13px;border-top:1px solid var(--line);font:600 16px/1.45 var(--sans)}
 .hist-key{font-size:14px;gap:6px 18px}
 .hist-key span{display:inline-flex;align-items:center;gap:6px}
@@ -850,7 +853,7 @@ function changePeriod(touched){
  const under=k=>rows.slice(1).findIndex(t=>t[mode][k]<15300);
  const crossed=k=>rows.slice(2+under(k)).find(t=>t[mode][k]>=15300)?.year;
  let note;
- if(under(0)===under(1)&&crossed(0)===crossed(1)){
+ if(under(0)===under(1)&&(under(0)<0||crossed(0)===crossed(1))){
   if(under(0)<0)note='Both investments ended every year at or above S$15,300.';
   else note='Both investments first ended a year below S$15,300 in '+rows[1+under(0)].year+'. '+(crossed(0)?'The first December back above that level was '+crossed(0)+' for both.':'Neither had recovered by the end of '+b+'.');
  }else note=recovery(0,'Singapore')+' '+recovery(1,'The global index');
