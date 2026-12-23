@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VibeShooter · Simulation archive</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--mint:#6deccc;--sky:#89c7ff;--line:#30405a;--font-size-base:16px}
+body{margin:0;background:radial-gradient(ellipse at 75% 0%,#172d42,transparent 55%),#080f1b;color:#ebf5ff;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1040px;margin:auto;padding:clamp(18px,4vw,48px)}
+header, .receipt,.viz-row,.legend{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between}
+small,header{font:600 12px/1.5 monospace;text-transform:uppercase;letter-spacing:1.6px;color:var(--mint)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(33px,6vw,54px);letter-spacing:-.04em;margin:15px 0}
+h2{font-size:23px;letter-spacing:-.02em}
+h3{font-size:16px}
+p,.text-muted,.legend{color:#aebed4;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px}
+a,article,details{background:#121f32;border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,28px);color:inherit}
+a{display:grid;gap:12px;text-decoration:none;transition:background .15s}
+a:hover,a:focus-visible{background:#1b3048;border-color:var(--accent)}
+a small,a strong{color:var(--accent)}
+a strong{margin-top:10px}
+article{display:grid;gap:15px;margin-top:18px}
+summary{cursor:pointer;font-weight:650}
+details{margin-top:18px}
+details>p{margin:8px 0 20px}
+.legend{font-size:13px}
+.legend span:before{content:'●';color:var(--accent);margin-right:6px}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:18px}
+.controls label{display:grid;gap:7px;font-size:14px}
+select,button{padding:9px;background:#0b1729;border-radius:8px;border:1px solid #47607c;font:inherit;cursor:pointer}
+button[aria-pressed=true]{color:var(--mint);border-color:currentColor}
+input{accent-color:var(--mint)}
+output{color:var(--mint)}
+canvas{width:100%;height:235px}
+.progress{height:6px;background:#243650;border-radius:6px;overflow:hidden}
+.progress-bar{height:100%;background:var(--mint)}
+.text-destructive{color:#ffa6a0}
+.form-check{cursor:pointer}
+#past[open]>summary{margin-bottom:18px}#past[open]{background:none;padding:0;border:none}#past[open]>summary{padding:16px}
+</style>
+<main>
+<header><span>VibeShooter / Alpha 0.6</span><span>24 Dec 2026</span></header>
+<h1>Simulation archive</h1>
+<div class="grid" style="margin-bottom:18px">
+<a style="--accent:var(--mint)" href="draft-lab/Campaign%20Draft.html">
+<small>v0.6 / Progression</small><h2>Campaign Draft</h2>
+<p>Choose 16 or 28 modules, tune the economy or open Classic Draft in Run settings. Replay 90 or 290 waves on the same seed and compare your builds.</p>
+<strong>Open the draft ↗</strong></a>
+<a style="--accent:var(--sky)" href="offense-lab/Offense%20Lab.html">
+<small>v0.6 / Combat</small><h2>Offense Lab</h2>
+<p>Compare builds on Elite waves or classic encounters. Lab settings include 5–7 slots, the full roster and the original Offense Lab.</p>
+<strong>Open the lab ↗</strong></a>
+</div>
+
+<details id="past"><summary>Past Simulations and Previews</summary>
+<a style="--accent:var(--sky);margin-bottom:18px" href="pressure/elite-scores.html">
+<small>Elite / 21 Dec proposal</small><h2>Enemy scores</h2>
+<p>Compare proposed costs, spawn windows and wave sizes with the earlier roster.</p>
+<strong>Browse variants ↗</strong></a>
+<a style="--accent:var(--mint);margin-bottom:18px" href="pressure/index.html">
+<small>21 Dec / Levels 1–3</small><h2>Enemy pressure</h2>
+<p>See which shots reach the pilot. Compare four builds and two experimental health cuts.</p>
+<strong>Compare waves ↗</strong></a>
+<a style="--accent:var(--mint);margin-bottom:18px" href="power/index.html">
+<small>20 Dec / Combat trials</small><h2>Player power</h2>
+<p>Compare five strategies through the campaign. Inspect the ships behind low, median and high rolls against a boss or a group.</p>
+<strong>Explore the builds ↗</strong></a>
+<div class="grid" style="margin-bottom:18px">
+<a style="--accent:var(--mint)" href="fragment-economy/Fragment%20Economy.html">
+<small>Forward Base</small><h2>Fragment Economy</h2>
+<p>Plan purchases with two fragment rolls per kill and the updated Forward Base prices.</p>
+<strong>Plan a run ↗</strong></a>
+<a style="--accent:var(--sky)" href="reward-audit/index.html">
+<small>Boss cores</small><h2>Reward Audit</h2>
+<p>Compare builds, check duplicate odds and see how often an Energiser shows a familiar module.</p>
+<strong>Explore the results ↗</strong></a>
+</div>
+<a style="--accent:#e3b0ff;margin-bottom:18px" href="module-preview/Module%20Preview.html">
+<small>Phase 1 / Interactive prototype</small><h2>Module Preview</h2>
+<p>Open a core, test the six controls in flight, change your loadout and fuse a match at the next station.</p>
+<strong>Play the preview ↗</strong></a>
+<article>
+<small>03 / Early pressure study</small>
+<h2>Can the ship keep up?</h2>
+<p>Average health entering play and damage available per ten-second Elite wave. This earlier ship curve excludes bosses and rocks. Each block uses 13,500 schedules.</p>
+<div class="legend"><span style="--accent:#ffab98">Enemy HP</span><span style="--accent:var(--mint)">Usable damage</span></div>
+<canvas aria-label="Health and damage per wave block" role="img"></canvas>
+<div class="controls">
+<label>Tank HP<select id="tank"><option>150</option><option>110</option><option>100</option></select></label>
+<label><span>Usable fire · <output id="fire"></output></span><input type="range" min="20" max="90" step="5" value="55" id="eta"></label>
+<label><span>Module bonus · <output id="bonus"></output></span><input type="range" min="0" max="75" step="5" value="25" id="mod"></label>
+</div>
+<strong id="gap" aria-live="polite"></strong>
+</article>
+<script>
+const byId = id => document.getElementById(id);
+const chart = document.querySelector('canvas');
+const blocks = [[25.436,0],[48.737,0],[73.393,0],[96.661,0],[141.459,0],[253.835,.724],[351.762,1.255],[304.561,0],[324.517,0]];
+function redraw(){
+ const [tank,eta,mod] = ['tank','eta','mod'].map(k=>Number(byId(k).value));
+ const health = blocks.map(([hp,n])=>hp-(150-tank)*n);
+ const damage = blocks.map((_,i)=>(26+4*Math.min(6,i)+2*Math.max(0,i-6))*10*eta/100*(1+mod/100));
+ byId('fire').textContent = eta+'%';
+ byId('bonus').textContent = '+'+mod+'%';
+ const gap = damage[6]-health[6];
+ byId('gap').textContent = 'Waves 61–69 · '+Math.abs(gap).toFixed(1)+' HP of '+(gap<0?'uncovered health':'spare damage')+' per wave';
+ const w=chart.clientWidth,h=chart.clientHeight,s=devicePixelRatio||1;
+ chart.width=w*s;chart.height=h*s;
+ const c=chart.getContext('2d');
+ c.scale(s,s);
+ const x=i=>38+i*(w-64)/8, y=v=>h-32-v*(h-48)/900;
+ c.font='12px system-ui';c.fillStyle='#aebed4';
+ c.fillStyle='#20344c';c.fillRect(x(6)-11,8,22,h-40);
+ c.fillStyle='#aebed4';c.textAlign='right';
+ for(let v=0;v<=900;v+=150){
+  c.fillText(v,29,y(v)+4);c.strokeStyle='#34465f';
+  c.beginPath();c.moveTo(36,y(v));c.lineTo(w-10,y(v));c.stroke();
+ }
+ c.textAlign='center';
+ for(let i=0;i<9;i+=w<510?2:1)c.fillText((10*i+1)+'–'+(10*i+9),x(i),h-8);
+ function series(data,color){
+  c.lineWidth=2.5;c.strokeStyle=c.fillStyle=color;
+  c.beginPath();data.forEach((v,i)=>c.lineTo(x(i),y(v)));c.stroke();
+  data.forEach((v,i)=>{c.beginPath();c.arc(x(i),y(v),3,0,2*Math.PI);c.fill()});
+ }
+ series(health,'#ffab98');series(damage,'#6deccc');
+}
+document.querySelector('.controls').oninput=redraw;
+byId('past').addEventListener('toggle',redraw);
+new ResizeObserver(redraw).observe(chart);
+redraw();
+</script>
+</details>
+</main>
+</html>

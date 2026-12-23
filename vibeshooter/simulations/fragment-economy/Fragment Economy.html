@@ -1,0 +1,128 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VibeShooter · Fragment economy</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091421;color:#eaf4ff;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{width:min(1120px,96%);margin:auto;padding:30px 10px}h1{font-size:clamp(26px,4vw,38px);margin:0;letter-spacing:-1px}h2{font-size:19px;margin:26px 0 10px}b,output,.amount{color:#6aeee2}p{color:#adbed0;margin:6px 0 18px;max-width:90ch}small,th,label{color:#b7cbe0;font-size:13px;font-weight:500}header,.flex{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}button,select,input{font:inherit;color:#eaf4ff;background:#101f30;border:1px solid #325071;border-radius:6px;padding:8px}button,select{cursor:pointer}button:hover,select:hover{border-color:#60dcca}input[type=range]{accent-color:#60dcca;padding:0;width:100%}label output{float:right;font-weight:700}label select{display:block;margin-top:5px;width:100%}.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;padding:18px;background:#132337;border-radius:10px}.cards{display:flex;flex-wrap:wrap;gap:18px;margin:22px 0}.cards div{flex:1;min-width:140px;border-left:2px solid #315272;padding-left:14px}.cards b{display:block;font-size:25px}.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;text-align:right;white-space:nowrap}td,th{border-bottom:1px solid #253d54;padding:9px 10px}td:first-child,th:first-child{text-align:left}td input{width:70px;text-align:right;padding:5px}td.bar{background:linear-gradient(to right,#184358 var(--width),transparent var(--width))}tr:hover{background:#162b41}.forecast{color:#ffc074}summary{cursor:pointer;color:#87c9f5}details{margin:18px 0}a{color:#8ae9ee}.kicker{text-transform:uppercase;letter-spacing:2px;font-size:12px;color:#70ded8}#cost{width:min(340px,95vw)}.tip{font-size:13px}footer{padding-top:17px;border-top:1px solid #253d54}
+</style>
+<main>
+<header><div><div class="kicker">VibeShooter / progression</div><h1>Fragment economy</h1></div><button id="reset">Reset</button></header>
+<p>Change how much of the wave you clear and how much loot you collect. Try a purchase at each base to see what carries over.</p>
+<div class="controls">
+<label>Difficulty<select id="tier"><option value="elite">Elite</option><option value="veteran">Veteran</option><option value="vanguard">Vanguard</option><option value="rookie">Rookie</option></select></label>
+<label>Campaign<select id="length"><option value="2">Live · 90 waves</option><option value="3" selected>Alpha · 120 waves</option><option value="8">Full · 290 waves</option></select></label>
+<label>Clear rate <output id="cr"></output><input type="range" min="0" max="100" step="5" id="clear" value="85"></label>
+<label>Pickup rate <output id="pr"></output><input type="range" min="0" max="100" step="5" id="pickup" value="85"></label>
+<label>Income model<select id="factor"><option value="budget">Live · level budgets</option><option value="1">Previous · 1×</option><option value="2">2×</option><option value="2.5">2.5×</option><option value="3">3×</option><option value="4">4×</option></select></label>
+<label id="curveLabel">After wave 90<select id="curve"><option value="mean">Last wave slope</option><option value="stepped">Last 10-wave step</option></select></label>
+</div>
+<p class="tip" id="budgetNote"></p>
+<div class="cards" id="cards"></div>
+<div class="flex"><h2>Forward Base ledger</h2><button id="plan">Try a spending plan</button></div>
+<div class="wrap"><table><thead><tr><th>Base · wave</th><th>Drops</th><th>Picked up</th><th>Earned to date</th><th>Sales +</th><th>Wallet</th><th>Plan −</th><th>Can pay</th><th>Left</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="tip">Sales and plans are editable fragment amounts. Each plan is paid in full if affordable, otherwise skipped. Wallets include past spending and current sales. The blue bars compare new income.</p>
+<div class="flex"><h2>Chance you can afford it before spending</h2>
+<select id="cost" aria-label="Price to test"><option value="10">10 · Energiser or I → II</option><option value="13">13 · Mobile Kit</option><option value="15" selected>15 · First Fire Rate or Recycler</option><option value="20">20 · II → III</option><option value="25">25 · Module or Fusion Material</option><option value="30">30 · Armour I</option><option value="50">50 · Armour II</option><option value="repair">Repair · varies by base</option><option value="shield">Shield · varies by base</option></select></div>
+<div class="wrap"><table><thead><tr><th>Wave</th><th>Wallet · 10th–90th percentile</th><th>Median</th><th>Chance of funds</th></tr></thead><tbody id="odds"></tbody></table></div>
+<p id="tail"></p>
+<details><summary>Assumptions and interpretation</summary><p>Elite targets 10 pickups at the first base, then 10 more per level at 85% clear and 85% pickup. Veteran, Vanguard and Rookie receive 70/85, 55/85 and 40/85 of the Elite drop budget. Each level scales score-weighted chances to its target, with two independent chances per kill. The previous model uses score divided by 500. Clear rate is the share of eligible reward value killed. Pickup is the share of drops collected. The live estimates use 400 generated schedules per difficulty per level, including formations. Split children and boss-wave enemies can drop extra fragments outside the model. The model averages enemy counts before computing independent reward trials. Real player movement and correlated misses can widen the range.</p>
+<p>Orange waves are projections. In the previous model, future waves spend the current difficulty budget with every tenth wave reserved for a boss. Projected counts use a Poisson approximation. The second curve repeats the last ten-wave budget increase. Neither curve assumes new authored enemies or rematch rewards. The post-base tail is illustrative only. Prices are standard prices before discounts. Stock, materials and hearts are not assumed available.</p></details>
+<footer><small>Repair costs 10 + 2 per completed level. Shields cost 15 + 3 per completed level. Fire Rate and Recycler each start at 15 and rise by 5 per rank. A spare rank I sells for 8–13.</small></small></footer>
+</main>
+<script>
+const data={"rookie":[{"wave":30,"rolls":[[0.002,22.1575],[0.004,15.1875],[0.006,20.69],[0.008,20.5025],[0.01,19.1125],[0.012,16.42],[0.02,9.32],[0.014,9.4075],[0.036,2.22],[0.044,1.9075],[0.04,4.1325],[0.028,1.885],[0.032,1.1375],[0.048,1.3975],[0.024,2.725],[0.03,1.9625],[0.06,0.1975],[0.052,0.8925],[0.056,0.26]],"mean":1.782},{"wave":60,"rolls":[[0.018,12.8225],[0.012,4.4225],[0.036,11.88],[0.044,5.8025],[0.028,13.16],[0.02,6.93],[0.052,5.0025],[0.016,5.305],[0.04,10.1075],[0.024,8.135],[0.06,6.0075],[0.004,15.3725],[0.032,10.3575],[0.056,4.3325],[0.064,3.155],[0.048,5.8175],[0.008,28.065],[0.026,5.1775],[0.014,13.3025],[0.068,2.86],[0.072,2.415],[0.084,0.8425],[0.076,2.175],[0.092,0.5925],[0.08,1.89],[0.096,0.5075],[0.2,0.2575],[0.1,0.465],[0.088,0.77],[0.18,0.2075],[0.19,0.1775]],"mean":5.536720000000001},{"wave":90,"rolls":[[0.088,10.5075],[0.2,1.785],[0.044,38.525],[0.1,2.39],[0.076,2.92],[0.092,2.635],[0.096,2.555],[0.19,1.0025],[0.112,11.9075],[0.026,8.165],[0.056,15.295],[0.018,12.245],[0.014,14.8125],[0.008,17.9225],[0.104,7.17],[0.132,2.98],[0.136,3.2925],[0.116,3.0775],[0.084,2.7],[0.18,1.145],[0.276,0.425]],"mean":9.58348},{"wave":120,"mean":14.028000000000002,"stepped":14.028000000000002},{"wave":150,"mean":18.078,"stepped":18.078},{"wave":180,"mean":22.128,"stepped":22.128},{"wave":210,"mean":26.178,"stepped":26.178},{"wave":240,"mean":30.228,"stepped":30.228},{"wave":270,"mean":34.278000000000006,"stepped":34.278000000000006},{"wave":290,"mean":25.102000000000004,"stepped":25.102000000000004}],"vanguard":[{"wave":30,"rolls":[[0.002,9.79],[0.004,17.28],[0.006,25.3375],[0.008,20.18],[0.02,16.4525],[0.01,23.8525],[0.014,12.345],[0.012,20.9175],[0.03,3.19],[0.04,5.2475],[0.048,2.505],[0.036,2.8175],[0.028,2.6225],[0.032,1.68],[0.024,3.395],[0.056,0.575],[0.044,2.41],[0.052,1.9525],[0.064,0.1025],[0.06,0.7025]],"mean":2.4179999999999993},{"wave":60,"rolls":[[0.044,7.52],[0.016,2.285],[0.008,34.44],[0.004,21.54],[0.036,17.2275],[0.028,13.4425],[0.056,6.1675],[0.012,5.4575],[0.064,4.5625],[0.02,6.6975],[0.032,16.3125],[0.052,6.585],[0.04,12.065],[0.06,9.9375],[0.024,6.8325],[0.072,3.65],[0.048,7.3125],[0.014,17.12],[0.08,2.6225],[0.018,14.705],[0.076,2.855],[0.084,1.365],[0.026,7.8625],[0.092,1.0075],[0.068,3.97],[0.1,0.825],[0.088,1.3725],[0.096,0.8775],[0.19,0.445],[0.18,0.5825],[0.2,0.7425]],"mean":7.521875000000001},{"wave":90,"rolls":[[0.2,2.2575],[0.088,14.135],[0.056,23.6725],[0.1,2.7575],[0.084,3.0875],[0.044,38.6625],[0.096,2.895],[0.092,2.875],[0.18,1.7425],[0.112,13.1325],[0.014,13.2875],[0.026,10.8225],[0.008,18.06],[0.104,7.495],[0.018,13.07],[0.136,10.165],[0.074,7.6175],[0.132,3.0825],[0.116,3.4625],[0.312,0.63],[0.076,3.1875],[0.19,1.5275],[0.276,0.815]],"mean":12.91948},{"wave":120,"mean":18.468,"stepped":19.008000000000003},{"wave":150,"mean":23.328,"stepped":24.677999999999997},{"wave":180,"mean":28.187999999999995,"stepped":30.347999999999992},{"wave":210,"mean":33.047999999999995,"stepped":36.017999999999994},{"wave":240,"mean":37.908,"stepped":41.687999999999995},{"wave":270,"mean":42.767999999999994,"stepped":47.35799999999998},{"wave":290,"mean":31.211999999999996,"stepped":34.722}],"veteran":[{"wave":30,"rolls":[[0.004,15.0825],[0.002,7.16],[0.006,27.8525],[0.008,16.5625],[0.01,26.4],[0.02,26.99],[0.012,23.6225],[0.014,14.2125],[0.03,6.91],[0.04,7.56],[0.028,2.9675],[0.036,3.1],[0.024,6.3125],[0.044,2.905],[0.052,2.26],[0.048,2.6325],[0.032,2.11],[0.06,0.995],[0.056,0.865],[0.064,0.2225]],"mean":3.0779999999999994},{"wave":60,"rolls":[[0.004,26.1275],[0.008,38.6175],[0.044,8.03],[0.052,8.6125],[0.012,6.4675],[0.02,5.395],[0.048,7.53],[0.06,15.1575],[0.024,6.0875],[0.032,16.15],[0.036,22.8525],[0.064,5.7],[0.028,12.8],[0.056,7.1625],[0.04,12.0275],[0.088,1.715],[0.092,1.745],[0.026,9.5925],[0.072,4.9375],[0.068,5.4425],[0.014,19.7925],[0.084,1.875],[0.018,14.96],[0.08,4.0775],[0.2,1.2425],[0.076,4.0775],[0.096,1.605],[0.19,1.05],[0.016,1.55],[0.1,1.2575],[0.18,1.1375]],"mean":9.34581},{"wave":90,"rolls":[[0.056,27.7],[0.076,3.53],[0.092,3.24],[0.19,2.325],[0.084,3.4975],[0.2,3.05],[0.044,33.8625],[0.096,3.0925],[0.1,3.235],[0.088,17.9275],[0.112,16.93],[0.008,16.585],[0.018,12.805],[0.026,11.97],[0.104,8.5425],[0.014,14.625],[0.136,14.2675],[0.074,10.59],[0.116,4.1125],[0.132,3.9325],[0.276,1.4375],[0.312,1.3],[0.18,2.665]],"mean":15.817},{"wave":120,"mean":22.343999999999998,"stepped":23.208000000000002},{"wave":150,"mean":28.014000000000006,"stepped":30.174000000000007},{"wave":180,"mean":33.684,"stepped":37.14000000000001},{"wave":210,"mean":39.354,"stepped":44.10600000000001},{"wave":240,"mean":45.023999999999994,"stepped":51.072},{"wave":270,"mean":50.694,"stepped":58.03799999999999},{"wave":290,"mean":36.94599999999999,"stepped":42.56199999999999}],"elite":[{"wave":30,"rolls":[[0.006,29.34],[0.004,8.42],[0.002,5.85],[0.008,20.145],[0.01,35.8675],[0.02,35.9225],[0.03,8.7025],[0.012,22.9425],[0.014,17.355],[0.024,7.155],[0.056,1.285],[0.028,3.205],[0.032,2.675],[0.044,2.6425],[0.052,2.3525],[0.064,0.925],[0.048,2.4875],[0.04,6.8975],[0.036,3.665],[0.06,2.2675],[0.068,1.185],[0.076,0.1875]],"mean":3.714},{"wave":60,"rolls":[[0.044,7.745],[0.028,12.1525],[0.068,6.2275],[0.012,8.0125],[0.004,29.21],[0.016,1.5325],[0.008,41.0375],[0.02,4.3075],[0.024,6.9575],[0.032,15.615],[0.04,11.2975],[0.076,4.9625],[0.056,8.56],[0.06,19.4575],[0.036,23.925],[0.064,7.0225],[0.08,6.275],[0.048,6.64],[0.052,8.6425],[0.072,8.54],[0.026,12.425],[0.014,22.42],[0.018,19.2925],[0.084,2.245],[0.088,2.14],[0.096,2.1925],[0.1,2.1225],[0.2,2.4675],[0.18,1.6925],[0.092,2.245],[0.19,1.685]],"mean":11.203414999999998},{"wave":90,"rolls":[[0.096,2.645],[0.044,41.2525],[0.076,6.005],[0.084,5.6625],[0.056,31.2675],[0.19,2.6875],[0.092,3.0725],[0.088,24.55],[0.2,3.745],[0.1,2.6825],[0.136,14.3175],[0.112,22.445],[0.008,14.85],[0.014,13.8075],[0.026,14.685],[0.104,12.3],[0.018,13.5975],[0.312,1.4875],[0.074,10.575],[0.132,3.5325],[0.116,6.0075],[0.18,3.2725],[0.276,1.825]],"mean":18.904435},{"wave":120,"mean":26.514,"stepped":27.594},{"wave":150,"mean":32.994,"stepped":35.693999999999996},{"wave":180,"mean":39.474000000000004,"stepped":43.794000000000004},{"wave":210,"mean":45.95399999999999,"stepped":51.894},{"wave":240,"mean":52.434000000000005,"stepped":59.994},{"wave":270,"mean":58.913999999999994,"stepped":68.094},{"wave":290,"mean":42.876,"stepped":49.896}]};
+// Both rolls share the kill. Each fragment has its own pickup chance.
+// Projected waves use a Poisson distribution because future unit costs are unknown.
+const sum = a=>a.reduce((n,x)=>n+x,0);
+const mean = d=>d.reduce((n,p,k)=>n+p*k,0);
+const afford = (d,k)=>sum(d.slice(k));
+function quantile(d,p) {
+    for(let i=0;i<d.length;i++) if((p-=d[i])<=0)return i;
+    return d.length-1;
+}
+function income(stage,clear,pickup,factor,curve) {
+    if(!stage.rolls) {
+        const lambda=stage[curve]*clear*pickup*factor;
+        const d=[Math.exp(-lambda)];
+        for(let i=1;i<=lambda+10*Math.sqrt(lambda)+25;i++)d.push(d[i-1]*lambda/i);
+        return d;
+    }
+    const d=[1];
+    for(const [chance,n] of stage.rolls) {
+        const q=Math.min(1,chance*factor)*pickup;
+        for(let i=0;i<n;i++){
+            const kill=clear*Math.min(n-i,1);
+            const two=stage.doubleRoll ? kill*q*q : 0;
+            const one=stage.doubleRoll ? kill*2*q*(1-q) : kill*q;
+            d.push(0);
+            if(two) d.push(0);
+            for(let j=d.length-1;j>=0;j--)
+                d[j]=d[j]*(1-one-two)+(j ? d[j-1]*one : 0)+(j>1 ? d[j-2]*two : 0);
+        }
+    }
+    while(d.length>1&&d.at(-1)<1e-16)d.pop();
+    return d;
+}
+function combine(a,b){
+    const d=Array(a.length+b.length-1).fill(0);
+    for(let j=0;j<a.length;j++)for(let k=0;k<b.length;k++)d[j+k]+=a[j]*b[k];
+    return d;
+}
+function run(stages,{clear=.85,pickup=.85,factor=1,curve='mean',spend=[],sales=[]}={}){
+    let wallet=[1],gross=0;
+    return stages.map((stage,i)=>{
+        const fresh=income(stage,clear,pickup,factor,curve);
+        gross+=mean(fresh);
+        const before=combine(wallet,fresh);
+        const atBase=Array(sales[i]||0).fill(0).concat(before);
+        const price=spend[i]||0;
+        wallet=atBase.map(()=>0);
+        atBase.forEach((p,k)=>wallet[k>=price?k-price:k]+=p);
+        return {wave:stage.wave,fresh,gross,atBase,balance:mean(wallet)};
+    });
+}
+
+// Calibrate once against the average schedule. Actual kills and pickups still matter.
+const collectionWeight = {elite:85, veteran:70, vanguard:55, rookie:40};
+function budgetStages(stages,tier,start=10,step=10) {
+    return stages.map((stage,i)=>{
+        const target=(start+i*step)*collectionWeight[tier]/85/.85**2*(stage.wave===290?2/3:1);
+        if (!stage.rolls) return {...stage,mean:target,stepped:target};
+        const expected=k=>2*sum(stage.rolls.map(([p,n])=>Math.min(1,p*k)*n));
+        let lo=0,hi=1;
+        while(expected(hi)<target && hi<1e6)hi*=2;
+        if(expected(hi)<target)throw Error('Insufficient enemies for budget');
+        for(let j=0;j<48;j++){
+            const mid=(lo+hi)/2;
+            if(expected(mid)<target)lo=mid;else hi=mid;
+        }
+        return {...stage,mean:target,doubleRoll:true,rolls:stage.rolls.map(([p,n])=>[Math.min(1,p*hi),n])};
+    });
+}
+
+const $=id=>document.getElementById(id),fmt=x=>x.toFixed(1);
+const percent=x=>x>0&&x<.0005?'&lt;0.1%':x>.9995&&x<.999999?'&gt;99.9%':(x*100).toFixed(1)+'%';
+const sales=Array(8).fill(0),spend=Array(8).fill(0);
+function render(){
+ const n=+$('length').value,tier=$('tier').value,curve=$('curve').value;
+ const budget=$('factor').value==='budget';
+ const stages=budget?budgetStages(data[tier],tier):data[tier];
+ $('budgetNote').textContent=budget?'At 85% clear and 85% pickup, '+tier+' earns about '+fmt(stages[0].mean*.85**2)+' at the first base and '+fmt(stages[1].mean*.85**2)+' at the second. Changing the sliders tests player performance against those fixed drops.':'';
+ const clear=+$('clear').value/100,pickup=+$('pickup').value/100,factor=budget?1:+$('factor').value;
+ $('cr').value=Math.round(clear*100)+'%';$('pr').value=Math.round(pickup*100)+'%';
+ $('curveLabel').hidden=budget||n!==8;
+ const all=run(stages,{clear,pickup,factor,curve,spend,sales}),a=all.slice(0,n);
+ const last=a.at(-1),high=Math.max(1,...a.map(r=>mean(r.fresh)));
+ const drops=s=>s.rolls?sum(s.rolls.map(([p,k])=>Math.min(1,p*factor)*clear*k*(s.doubleRoll?2:1))):s[curve]*factor*clear;
+ $('cards').innerHTML=[['First base · pickups',fmt(a[0].gross)],['Last base · wave',last.wave],['Total pickups by then',fmt(last.gross)],['Balance after plan',fmt(last.balance)]].map(([t,v])=>'<div><small>'+t+'</small><b>'+v+'</b></div>').join('');
+ const field=(k,i,v)=>'<input type="number" min="0" max="999" data-index="'+i+'" data-key="'+k+'" aria-label="'+k+' at base '+(i+1)+'" value="'+v+'">';
+ $('rows').innerHTML=a.map((r,i)=>'<tr><td class="'+(i>2?'forecast':'')+'">'+(i+1)+' · '+r.wave+'</td><td>'+fmt(drops(stages[i]))+'</td><td class="bar" style="--width:'+mean(r.fresh)*100/high+'%">'+fmt(mean(r.fresh))+'</td><td>'+fmt(r.gross)+'</td><td>'+field('Sales',i,sales[i])+'</td><td class="amount">'+fmt(mean(r.atBase))+'</td><td>'+field('Spend',i,spend[i])+'</td><td>'+(spend[i]?percent(afford(r.atBase,spend[i])):'—')+'</td><td>'+fmt(r.balance)+'</td></tr>').join('');
+ const selected=$('cost').value;
+ const price=level=>selected==='repair'?10+2*level:selected==='shield'?15+3*level:+selected;
+ $('odds').innerHTML=a.map((r,i)=>'<tr><td>'+r.wave+'</td><td>'+quantile(r.atBase,.1)+' – '+quantile(r.atBase,.9)+'</td><td>'+quantile(r.atBase,.5)+'</td><td class="amount">'+percent(afford(r.atBase,price(i+1)))+'</td></tr>').join('');
+ $('tail').textContent='After the last base, another '+fmt(all[n===8?9:n].gross-last.gross)+' expected pickups cannot be spent in this run.'+(n>2?' This assumes ordinary waves continue between bosses.':'');
+}
+for(const id of ['tier','length','clear','pickup','factor','curve','cost'])$(id).oninput=render;
+$('rows').onchange=e=>{const el=e.target;(el.dataset.key==='Sales'?sales:spend)[+el.dataset.index]=Math.min(999,Math.max(0,Math.round(+el.value)));render()};
+$('plan').onclick=()=>{spend.splice(0,8,10,20,30,40,40,50,60,70);render()};
+$('reset').onclick=()=>{for(const el of document.querySelectorAll('select'))el.selectedIndex=el.id==='length'?1:el.id==='cost'?2:0;$('clear').value=85;$('pickup').value=85;spend.fill(0);sales.fill(0);render()};
+render();
+</script></html>
