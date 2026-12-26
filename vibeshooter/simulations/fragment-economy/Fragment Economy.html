@@ -8,7 +8,7 @@
 <p>Change how much of the wave you clear and how much loot you collect. Try a purchase at each base to see what carries over.</p>
 <div class="controls">
 <label>Difficulty<select id="tier"><option value="elite">Elite</option><option value="veteran">Veteran</option><option value="vanguard">Vanguard</option><option value="rookie">Rookie</option></select></label>
-<label>Campaign<select id="length"><option value="2">Live · 90 waves</option><option value="3" selected>Alpha · 120 waves</option><option value="8">Full · 290 waves</option></select></label>
+<label>Campaign<select id="length"><option value="2" selected>Live · 90 waves</option><option value="3">Projection · 120 waves</option><option value="8">Full · 290 waves</option></select></label>
 <label>Clear rate <output id="cr"></output><input type="range" min="0" max="100" step="5" id="clear" value="85"></label>
 <label>Pickup rate <output id="pr"></output><input type="range" min="0" max="100" step="5" id="pickup" value="85"></label>
 <label>Income model<select id="factor"><option value="budget">Live · level budgets</option><option value="1">Previous · 1×</option><option value="2">2×</option><option value="2.5">2.5×</option><option value="3">3×</option><option value="4">4×</option></select></label>
@@ -23,8 +23,8 @@
 <select id="cost" aria-label="Price to test"><option value="10">10 · Energiser or I → II</option><option value="13">13 · Mobile Kit</option><option value="15" selected>15 · First Fire Rate or Recycler</option><option value="20">20 · II → III</option><option value="25">25 · Module or Fusion Material</option><option value="30">30 · Armour I</option><option value="50">50 · Armour II</option><option value="repair">Repair · varies by base</option><option value="shield">Shield · varies by base</option></select></div>
 <div class="wrap"><table><thead><tr><th>Wave</th><th>Wallet · 10th–90th percentile</th><th>Median</th><th>Chance of funds</th></tr></thead><tbody id="odds"></tbody></table></div>
 <p id="tail"></p>
-<details><summary>Assumptions and interpretation</summary><p>Elite targets 10 pickups at the first base, then 10 more per level at 85% clear and 85% pickup. Veteran, Vanguard and Rookie receive 70/85, 55/85 and 40/85 of the Elite drop budget. Each level scales score-weighted chances to its target, with two independent chances per kill. The previous model uses score divided by 500. Clear rate is the share of eligible reward value killed. Pickup is the share of drops collected. The live estimates use 400 generated schedules per difficulty per level, including formations. Split children and boss-wave enemies can drop extra fragments outside the model. The model averages enemy counts before computing independent reward trials. Real player movement and correlated misses can widen the range.</p>
-<p>Orange waves are projections. In the previous model, future waves spend the current difficulty budget with every tenth wave reserved for a boss. Projected counts use a Poisson approximation. The second curve repeats the last ten-wave budget increase. Neither curve assumes new authored enemies or rematch rewards. The post-base tail is illustrative only. Prices are standard prices before discounts. Stock, materials and hearts are not assumed available.</p></details>
+<details><summary>Assumptions and interpretation</summary><p>At 85% clear and 85% pickup, each level targets 10 × level × difficulty weight + 3 fragments. The weights are 1 for Elite, 0.875 for Veteran, 0.75 for Vanguard and 0.625 for Rookie. Elite targets 13, 23 and 33 fragments in the first three levels. Each level scales score-weighted chances to its target, with two independent chances per kill. The previous model uses score divided by 500. Clear rate is the share of eligible reward value killed. Pickup is the share of drops collected. The live estimates use 400 generated schedules per difficulty per level, including formations. Split children and boss-wave enemies can drop extra fragments outside the model. The model averages enemy counts before computing independent reward trials. Real player movement and correlated misses can widen the range.</p>
+<p>Orange waves are projections. In the previous model, future waves spend the current difficulty budget with every tenth wave reserved for a boss. Projected counts use a Poisson approximation. The second curve repeats the last ten-wave budget increase. Neither curve assumes new authored enemies or rematch rewards. The post-base tail is illustrative only. Prices are before discounts. The first module and each supply have a 30% chance of 15–25% off. The second module always gets 30–50% off. Stock, materials and hearts are not assumed available.</p></details>
 <footer><small>Repair costs 10 + 2 per completed level. Shields cost 15 + 3 per completed level. Fire Rate and Recycler each start at 15 and rise by 5 per rank. A spare rank I sells for 8–13.</small></small></footer>
 </main>
 <script>
@@ -81,10 +81,10 @@ function run(stages,{clear=.85,pickup=.85,factor=1,curve='mean',spend=[],sales=[
 }
 
 // Calibrate once against the average schedule. Actual kills and pickups still matter.
-const collectionWeight = {elite:85, veteran:70, vanguard:55, rookie:40};
-function budgetStages(stages,tier,start=10,step=10) {
+const collectionWeight = {elite:1, veteran:0.875, vanguard:0.75, rookie:0.625};
+function budgetStages(stages,tier,start=10,step=10,base=3) {
     return stages.map((stage,i)=>{
-        const target=(start+i*step)*collectionWeight[tier]/85/.85**2*(stage.wave===290?2/3:1);
+        const target=((start+i*step)*collectionWeight[tier]+base)/.85**2*(stage.wave===290?2/3:1);
         if (!stage.rolls) return {...stage,mean:target,stepped:target};
         const expected=k=>2*sum(stage.rolls.map(([p,n])=>Math.min(1,p*k)*n));
         let lo=0,hi=1;
@@ -123,6 +123,6 @@ function render(){
 for(const id of ['tier','length','clear','pickup','factor','curve','cost'])$(id).oninput=render;
 $('rows').onchange=e=>{const el=e.target;(el.dataset.key==='Sales'?sales:spend)[+el.dataset.index]=Math.min(999,Math.max(0,Math.round(+el.value)));render()};
 $('plan').onclick=()=>{spend.splice(0,8,10,20,30,40,40,50,60,70);render()};
-$('reset').onclick=()=>{for(const el of document.querySelectorAll('select'))el.selectedIndex=el.id==='length'?1:el.id==='cost'?2:0;$('clear').value=85;$('pickup').value=85;spend.fill(0);sales.fill(0);render()};
+$('reset').onclick=()=>{for(const el of document.querySelectorAll('select'))el.selectedIndex=el.id==='cost'?2:0;$('clear').value=85;$('pickup').value=85;spend.fill(0);sales.fill(0);render()};
 render();
 </script></html>
